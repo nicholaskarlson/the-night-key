@@ -30,7 +30,7 @@ A repeating checkpoint used throughout the book:
 
 1. `btg play --story the-night-key`
 2. `btg lint --strict --story the-night-key`
-3. `btg replay --script replays/<path>.yaml --story the-night-key` (when replays exist)
+3. `btg replay --script replays/night_key_seed.script --story the-night-key`
 4. `btg pack-story stories/the-night-key --out dist/packs/the-night-key.pack.zip`
 5. `btg verify-pack dist/packs/the-night-key.pack.zip`
 

@@ -1,0 +1,498 @@
+# Story kit for `btg generate --genre heist`.
+# How kits work, and how to add your own: docs/generator.md
+about: "One night, one prize, and a crew that is not telling you everything."
+
+cast: # ally, rival and third are drawn from this list, never the same name twice
+  - { name: Roz, sub: she, obj: her, pos: her }
+  - { name: Emeka, sub: he, obj: him, pos: his }
+  - { name: Lucia, sub: she, obj: her, pos: her }
+  - { name: Dov, sub: he, obj: him, pos: his }
+  - { name: Wren, sub: she, obj: her, pos: her }
+  - { name: Stellan, sub: he, obj: him, pos: his }
+  - { name: Yasmin, sub: she, obj: her, pos: her }
+  - { name: Hugo, sub: he, obj: him, pos: his }
+
+look_label: "Walk the place once before you meet ${ally}."
+meet_label: "Meet ${ally}, ${ally_role}."
+meet_text: >-
+  ${Ally} is ${ally_role}. You have done four jobs together and argued on all of them.
+  “Something about this one is off,” ${ally_sub} says, not looking up. “${Third} is paying too
+  much, too early.”
+
+  You have been thinking the same thing. The question is whether to say so.
+confide_label: "Tell ${ally} about your doubts, all of them."
+distance_label: "Tell ${ally} it’s fine, and keep your head clear."
+finish_label: "Go to ${final_place}."
+refuse_text: >-
+  ${Ally} has ${ally_pos} hands in ${ally_pos} pockets. “You burned three people tonight who
+  never did us any harm,” ${ally_sub} says. “I counted. I steal things. I don’t do that.”
+  ${Ally_sub} takes out the earpiece and lays it carefully on the floor. You are on your own.
+walk_label: "Leave it. Walk out with empty hands."
+walk_text: >-
+  You go down the front steps with everybody else, one more tired guest looking for a taxi.
+  ${Prize} stays where it is.
+
+  ${Third} calls eleven times. On the twelfth you drop the phone in the river. For years
+  afterwards you will tell people it was your best night’s work, and you will never quite know
+  if that is true.
+
+settings:
+  - id: casino
+    name: "the Halcyon Casino"
+    at: "at the Halcyon"
+    prize: "the Aurelia diamond"
+    titles: ["The Halcyon Job", "House Money", "Eleven Minutes at the Halcyon"]
+    ally_role: "your driver and your oldest friend"
+    rival_role: "head of security"
+    final_place: "the display room"
+    back_label: "Go back to the casino floor."
+    opening: >-
+      ${Third} slides the photograph across the table with one finger. The Aurelia diamond, on
+      show for a single night at the Halcyon Casino. Half the money is already in your account.
+
+      Tonight the floor is full, the band is too loud, and somewhere above the chandeliers a
+      very expensive camera is looking for a face like yours.
+    hub: >-
+      Chips click. Somebody wins and screams. ${Rival}, ${rival_role}, stands on the balcony
+      with a glass of water, watching the room the way other people watch the sea. You have time
+      for a little more work, but not much more.
+    places:
+      - id: count_room
+        go: "Get a look at the count room."
+        text: >-
+          Two locks, one guard, and a hatch where the trolleys go in. The guard is doing a
+          crossword in pen. He has been stuck on the same clue since you arrived.
+        careful: "Give him the answer, then the next one, until he waves you closer."
+        corner: "Lift his pass while he is choking on a drink you paid for."
+        found: "On the clipboard behind his chair, under tonight’s rota, there is something that has nothing to do with money."
+      - id: camera_office
+        go: "Find the camera office."
+        text: >-
+          Forty screens, and one tired technician with a cold. On screen nine you can see the
+          back of your own head.
+        careful: "Pose as the engineer and work through the recordings."
+        corner: "Tell the technician his job is gone, and take his chair when he runs upstairs."
+        found: "An hour of tape has been wiped, badly. Whoever did it left what they were hiding on the desk."
+      - id: kitchens
+        go: "Cut through the kitchens."
+        text: >-
+          Steam, shouting, forty orders at once. Nobody looks up. There is a corridor at the
+          back that is not on the plans you were given.
+        careful: "Put on an apron and carry plates until you have the layout."
+        corner: "Set off the fire bell and search while the staff stand in the rain."
+        found: "In the staff lockers, behind a photograph of somebody’s dog, you find what you were not told about."
+      - id: penthouse
+        go: "Ride up to the owner’s penthouse."
+        text: >-
+          The carpet swallows your steps. One door, no handle on the outside. From inside comes
+          the sound of someone practising a speech.
+        careful: "Wait on the service stairs until the speech is over and the room is empty."
+        corner: "Send the owner a message that his daughter has been hurt."
+        found: "The safe is a decoy, and a good one. What matters is under the blotter."
+  - id: museum
+    name: "the Brandt Museum"
+    at: "at the Brandt"
+    prize: "the Vesper Crown"
+    titles: ["The Vesper Night", "After the Gala", "A Crown for Nobody"]
+    ally_role: "your locksmith"
+    rival_role: "the chief curator"
+    final_place: "the crown room"
+    back_label: "Go back to the gala."
+    opening: >-
+      The Vesper Crown weighs less than a kilogram and has started two wars. For one evening it
+      is on loan to the Brandt Museum, behind glass, with two hundred guests in evening dress
+      between you and the case.
+
+      ${Third} wants it by midnight. ${Third} was very clear about midnight. You are holding a
+      tray of drinks and wearing somebody else’s name.
+    hub: >-
+      The string quartet begins again. ${Rival}, ${rival_role}, laughs at a donor’s joke and
+      checks the time without appearing to. The marble carries every footstep, and you have
+      begun to know which ones are guards.
+    places:
+      - id: conservation_lab
+        go: "Slip into the conservation lab."
+        text: >-
+          White benches, tiny brushes, a painting lying on its back like a patient. The lamp
+          over the last bench is still on, and there is gold dust in the light.
+        careful: "Read the lab book, line by line."
+        corner: "Force the specimen cabinet and scatter the rest to cover it."
+        found: "The bottom tray has been slid in upside down. You turn it the right way up."
+      - id: loading_bay
+        go: "Walk out to the loading bay."
+        text: >-
+          The crate the crown came in is standing open. Two porters share a cigarette. They stop
+          talking when they see you, which is more interesting than anything they might have
+          said.
+        careful: "Offer a light, and listen for as long as it takes."
+        corner: "Tell them you know what they did, and see which one flinches."
+        found: "The straw in the crate has been searched before. Not well enough."
+      - id: whale_hall
+        go: "Cross the whale hall."
+        text: >-
+          The skeleton hangs in the dark like an unlit chandelier. A cleaner’s cart is parked
+          beneath it, and there is no cleaner.
+        careful: "Follow the wheel marks back to where the cart has been."
+        corner: "Tip the cart out over the floor."
+        found: "It was taped under the bottom shelf by somebody planning to come back for it."
+      - id: directors_office
+        go: "Try the director’s office."
+        text: >-
+          A portrait of the founder looks at you as though you owed him money. The desk is
+          locked, the window is not, and there are two glasses on the tray.
+        careful: "Pick the desk lock slowly and leave no mark."
+        corner: "Smash the lock and leave another waiter’s glove behind."
+        found: "Among the invitations is something that was never meant to be posted."
+  - id: train
+    name: "the Meridian Express"
+    at: "aboard the Meridian"
+    prize: "the Meridian case"
+    titles: ["The Meridian Express", "Four Carriages Down", "The Case in Carriage Nine"]
+    ally_role: "your safecracker"
+    rival_role: "the security chief"
+    final_place: "the armoured carriage"
+    back_label: "Go back to the dining car."
+    opening: >-
+      The Meridian Express does not stop between midnight and six. Somewhere in its nine
+      carriages there is a steel case the size of a hatbox, and ${third} will not say what is in
+      it.
+
+      “You’ll be tempted to look,” ${third_sub} said, when ${third_sub} gave you the ticket.
+      “Don’t.” It was the only time ${third_sub} smiled.
+    hub: >-
+      The dining car sways. Cutlery trembles in time with the rails. ${Rival}, ${rival_role},
+      has ordered nothing and is sitting where both doors can be seen. Outside there is only
+      snow, and the reflection of the people pretending not to look at each other.
+    places:
+      - id: sleeping_car
+        go: "Work through the sleeping car."
+        text: >-
+          Twelve closed doors, and a steward asleep on a folding seat with the passenger list on
+          his knee. Behind one of the doors, somebody is awake and pacing.
+        careful: "Copy the list without waking him, then listen at each door."
+        corner: "Take his keys, and let him explain it to his boss."
+        found: "Compartment seven is booked under a name you know. Something has been left under the pillow."
+      - id: luggage_van
+        go: "Search the luggage van."
+        text: >-
+          Trunks, skis, a crated harp. A dog in a travelling cage looks at you with total
+          understanding and makes no sound.
+        careful: "Check every label, and make a friend of the dog."
+        corner: "Cut the straps and go through all of it."
+        found: "One trunk is much lighter than it ought to be. It has a false floor."
+      - id: engine
+        go: "Talk your way up to the engine."
+        text: >-
+          Heat and noise. The driver has a flask, a timetable, and a second timetable that he
+          turns face down when you come in.
+        careful: "Share the flask and ask about his family."
+        corner: "Tell him you will report the flask."
+        found: "He gives you the second timetable. There is something folded inside it."
+      - id: observation_car
+        go: "Wait in the observation car."
+        text: >-
+          Glass on three sides, and stars. Two armchairs have been turned to face each other.
+          One ashtray, two brands of cigarette.
+        careful: "Sit in the dark until whoever it was comes back."
+        corner: "Pull the communication cord, and search while everybody shouts."
+        found: "It has slipped down the side of the second armchair, still faintly warm."
+
+twists:
+  - id: set_up
+    summary: "${Third} hired the crew to be caught, as cover for a theft that already happened."
+    omen: >-
+      You walk it once with your hands in your pockets. Three doors that ought to be locked are
+      open. In your experience nobody is that careless. Somebody is being helpful.
+    who:
+      flag: found_crew_photos
+      text: >-
+        It is a sheet of photographs: you, ${ally}, the car you came in. Under each one is a
+        name and a time of arrival, in ${third}’s handwriting. It is addressed to the police.
+    why:
+      flag: found_insurance_letter
+      text: >-
+        It is a letter from an insurer. If ${prize} is stolen tonight, ${third} is paid four
+        times what it is worth. If it is found to have been stolen last week, ${third_sub} gets
+        nothing.
+    how:
+      flag: found_second_route
+      text: >-
+        It is a plan of ${setting}, the real one, with a route in red that is not on yours.
+        Along the red line ${third} has written “for me”.
+      label: "Take the route ${third} was saving for ${third_obj}self."
+      result: >-
+        It is beautiful, really: four doors, no cameras, and a coat hanging ready at the end of
+        it. You put the coat on. In the pocket there is a ticket to somewhere warm, in
+        ${third}’s name.
+    finale: >-
+      In ${final_place} the glass is already clean and the alarm is already off. ${Prize} sits
+      in the light. It is the easiest thing you have ever been asked to steal. ${Rival} stands
+      beside it, quite relaxed, looking at ${rival_pos} watch.
+    quiet:
+      label: "Leave the prize. Leave ${third}’s own ticket in its place."
+      text: >-
+        You set the ticket on the velvet beside ${prize} and go out by the red line. When the
+        police arrive, at exactly the minute ${third} told them to, there is only one name in
+        the room for them to read.
+
+        ${Ally} is waiting outside. “What did we get?” ${ally_sub} asks. “Away,” you say.
+    together:
+      label: "Signal ${ally}, and tell ${rival} who sold you all."
+      text: >-
+        You put the photographs on the glass. ${Ally} comes in with both hands open, which you
+        have never seen ${ally_obj} do before. ${Rival} looks at the times written under your
+        faces and understands that ${rival_sub} was meant to look a fool.
+
+        The three of you are waiting when ${third} arrives to see how it went. It is the first
+        time you have ever been on this side of an arrest.
+    alone:
+      label: "Tell ${rival} it is a set-up, and hope to be believed."
+      text: >-
+        “That is what I would say,” ${rival} says. But ${rival_sub} looks at the photographs for
+        a long time. In the end ${rival_sub} gives you ninety seconds, and not one more.
+
+        You make it out. ${Third} makes it to the airport. Your photograph makes it to every
+        newspaper in the country.
+    bargain:
+      label: "Call ${third}. Your silence for half the insurance."
+      text: >-
+        There is a long breath at the other end of the line. “I underestimated you,” ${third}
+        says. You take the fake, you leave by the front, and an account you have never seen gets
+        very full.
+
+        Every year on this date an envelope comes, and inside there is a photograph of you,
+        taken recently.
+    wrong:
+      label: "Take ${prize} and run."
+      text: >-
+        It is in your hand for eleven seconds. Then every light comes on.
+
+        At the trial an expert explains that you were caught stealing a worthless copy. ${Third}
+        sits in the front row, and looks sorry for you.
+  - id: side_deal
+    summary: "${Ally} has made a deal with ${rival} to clear a debt, and hates it."
+    omen: >-
+      You walk it once with your hands in your pockets. As you pass the telephones you see
+      ${ally} hanging one up. You wave. It takes ${ally_obj} a second too long to wave back.
+    who:
+      flag: found_marked_card
+      text: >-
+        It is ${rival}’s business card. On the back, in handwriting you know from a hundred
+        shopping lists, are tonight’s times, tonight’s route, and one line more: “nobody gets
+        hurt.” It is ${ally}’s writing.
+    why:
+      flag: found_debt_note
+      text: >-
+        It is a debt, bought and sold so many times that the paper has gone soft. The amount is
+        terrible. The name at the bottom is ${ally}’s brother. The last person to buy it was
+        ${rival}.
+    how:
+      flag: found_guard_rota
+      text: >-
+        It is the guards’ rota for tonight, corrected by hand. For six minutes there will be
+        nobody at all outside ${final_place}. Somebody has gone to some trouble to leave you a
+        door.
+      label: "Use the six empty minutes on the rota."
+      result: >-
+        You walk down the middle of the corridor, and your steps are the only ones. Somebody has
+        even left the light on. You realise that ${ally} did not only sell you. ${Ally_sub} also
+        tried to leave you a way out.
+    finale: >-
+      ${Prize} is there. So is ${rival}, alone, with the calm of somebody who has already been
+      told how the evening ends. ${Ally}’s voice in your ear has gone very quiet.
+    quiet:
+      label: "Leave the prize. Pick ${rival}’s pocket instead."
+      text: >-
+        You have been taking things out of pockets since you were nine. You apologise for
+        bumping into ${rival_obj}, and you leave with one folded paper: a debt, with ${ally}’s
+        brother’s name at the bottom. So that is what they had on ${ally_obj}.
+
+        Outside, you put it in ${ally}’s hand. ${Ally_sub} looks at it for a long time, and then
+        has to sit down on the kerb.
+    together:
+      label: "Say into the earpiece: “I know. Come in anyway.”"
+      text: >-
+        For three seconds there is nothing but static. Then the door opens, and ${ally} is
+        standing in it, crying and furious. “The deal’s off,” ${ally_sub} tells ${rival}.
+
+        It costs you the prize, and the fee, and the good lock picks. ${Rival} is left with a
+        debt nobody will ever pay and nobody to blame. You split a sandwich on the way home. It
+        is the best sandwich of your life.
+    alone:
+      label: "Turn off the earpiece and deal with ${rival} yourself."
+      text: >-
+        “${Ally} told you I’d run,” you say. “So I won’t.” You talk for as long as it takes for
+        the guards to change, and leave between one patrol and the next.
+
+        You never tell ${ally} that you know. You never work together again, either. ${Ally_sub}
+        sends a card every winter. You keep them all in a drawer, unopened.
+    bargain:
+      label: "Offer ${rival} something better than ${ally}’s promise."
+      text: >-
+        You know what the debt is worth, and tonight you have shown what you are willing to do.
+        “Me,” you say. “One job, any job. And the debt burns now, where I can see it.”
+
+        It burns with a small blue flame. ${Ally} never finds out what it cost. The telephone
+        rings eight months later, at four in the morning.
+    wrong:
+      label: "Grab ${prize} and shout for ${ally}."
+      text: >-
+        ${Ally} comes, and so do six guards, and they come in through the same door. You see
+        ${ally_pos} face. You understand all of it at once.
+
+        “I tried to leave you a way out,” ${ally_sub} says, while they are putting the cuffs on.
+        You believe ${ally_obj}. That is the worst part.
+  - id: rightful_owner
+    summary: "${Rival} stole ${prize} years ago from ${third}’s family. ${Third} wants it back, not sold."
+    omen: >-
+      You walk it once with your hands in your pockets. By the entrance there is a long printed
+      history of ${prize}. You read it twice. It is very detailed, and it skips eleven years.
+    who:
+      flag: found_old_portrait
+      text: >-
+        It is a small portrait of a family at a table. ${Prize} stands among the plates, as
+        ordinary as a jug. The girl at the end has ${third}’s eyes. On the back: “taken from us
+        in the winter”, and ${rival}’s family name.
+    why:
+      flag: found_burned_receipt
+      text: >-
+        It is half of a bill of sale, scorched along one edge. ${Rival}’s family bought ${prize}
+        for the price of a loaf of bread. The seller’s signature is just a cross. Beside it
+        somebody has written: “she could read and write.”
+    how:
+      flag: found_low_door
+      text: >-
+        It is a builder’s drawing of ${final_place}. Low down on one wall there is a door that
+        is not on any plan, put in for the smallest child of ${third}’s family, who liked to go
+        and look at ${prize}.
+      label: "Look for the child-sized door."
+      result: >-
+        It is behind a ventilation grille, at the height of your knee. You go through on your
+        elbows. On the far side, just where a small hand would reach, there is a brass catch,
+        worn smooth. None of this was ever made to keep that family out.
+    finale: >-
+      ${Rival} is in ${final_place}, polishing the glass with ${rival_pos} own handkerchief.
+      “People think I guard it,” ${rival_sub} says without turning around. “I apologise to it.”
+    quiet:
+      label: "Press the brass catch, and take ${prize} home to ${third}’s family."
+      text: >-
+        The case opens as easily as a cupboard. ${Rival} sees you do it. ${Rival_sub} looks at
+        the little door, and at ${prize} in your arms, and does not reach for the alarm.
+
+        At breakfast ${third} sets ${prize} down among the plates. Nobody says anything for a
+        while. Then somebody asks for the butter.
+    together:
+      label: "Bring ${ally} in, and lay the portrait on the glass."
+      text: >-
+        ${Ally} has never been able to stand a crooked sale. ${Ally_sub} reads the back of the
+        portrait aloud, and then reads it again, louder, with the door open.
+
+        By morning there are reporters, and by spring there is a judge. You do not get paid. You
+        do get invited to the dinner, and ${ally} is asked to carry ${prize} in.
+    alone:
+      label: "Ask ${rival} straight out whose it is."
+      text: >-
+        “I was six,” ${rival} says. “I remember the cart.” ${Rival_sub} cannot give it to you.
+        ${Rival_sub} cannot quite stop you either. The alarm goes off when you are already on
+        the stairs.
+
+        ${Third} gets ${third_pos} family’s treasure back. You get four years. ${Third_sub}
+        visits every month, and brings photographs of the table.
+    bargain:
+      label: "Show ${rival} the burned receipt, and ask what it is worth."
+      text: >-
+        It is worth a great deal. ${Rival} pays, and the receipt goes into the fire that it was
+        once saved from. You have done worse things tonight, you tell yourself, and try to list
+        them.
+
+        You tell ${third} that the job went bad. ${Third_sub} thanks you for trying.
+        ${Third_sub} means it.
+    wrong:
+      label: "Take ${prize}, and find a buyer who asks no questions."
+      text: >-
+        The buyer asks no questions. ${Prize} goes into a vault under an airport, in a crate
+        with a number on it. It will not be looked at again in your lifetime.
+
+        ${Third} never calls. A small parcel comes instead. There is a photograph in it of a
+        family at a table, and no note.
+
+complications:
+  - id: early_patrol
+    text: >-
+      A whistle. The patrol is eleven minutes early, and it has a dog. The corridor to
+      ${final_place} fills up with torchlight, and the only other door leads to a cupboard.
+    foresee_label: "You timed this patrol on your first walk. Cross now."
+    foresee_text: >-
+      Early or late, they always stop to try the handle of the third door. You saw it on your
+      first walk. You take the nine seconds that gives you and are past before the dog has
+      finished being interested.
+    ally_label: "Ask ${ally} to be seen."
+    ally_text: >-
+      “You owe me,” says ${ally} in your ear, and somewhere behind the patrol a window breaks
+      with great style. The torches swing around. You hear ${ally_obj} running, and laughing,
+      and then only running.
+    push_label: "Shove another guest into the light, and slip past."
+    push_text: >-
+      He is somebody’s husband, a little drunk, looking for the bathroom. They have him on the
+      floor in a second. You can hear him saying his own name, over and over, as if it would
+      help. You keep walking.
+  - id: new_lock
+    text: >-
+      There is a new lock on the door to ${final_place}. It is not on the plans, it is not on
+      the photographs, and it is humming. Below it a small red light counts something down.
+    foresee_label: "You saw them fitting it. You know the maker’s trick."
+    foresee_text: >-
+      You had passed the fitter on the way in, swearing over an open toolbox. That make has one
+      flaw, and you know it: it cannot tell the difference between a key and patience. You hold
+      the plate down and count to sixty. The humming stops.
+    ally_label: "Call ${ally} in, although it was never part of the deal."
+    ally_text: >-
+      ${Ally} was supposed to stay outside. ${Ally_sub} comes in, takes one look, and swears
+      with real admiration. It takes four minutes, and ${ally_pos} face is on camera for all of
+      them.
+    push_label: "Threaten the night clerk until you get the code."
+    push_text: >-
+      The clerk is about nineteen. You do not touch him. You only tell him that you know which
+      bus he takes. He says the code so quietly that you have to ask him to repeat it.
+  - id: second_crew
+    text: >-
+      Somebody else is here for ${prize}. Two of them, in better clothes than yours, already at
+      the door to ${final_place}. One of them looks at you and raises a finger to her lips,
+      almost kindly. The other one has a gun.
+    foresee_label: "You saw her sign in earlier. Mention it."
+    foresee_text: >-
+      “You signed in as Halloran,” you tell her. “In ink. Is that your real name?” You had read
+      it upside down on your way in. You watch both of them work out that it is. They leave
+      quickly and quietly, like professionals.
+    ally_label: "Let ${ally} walk in and pretend to be the boss."
+    ally_text: >-
+      ${Ally} comes down the corridor as if ${ally_sub} owned it. “You two are late,”
+      ${ally_sub} says. It should not work. It works for exactly as long as you need, with a gun
+      pointed at ${ally_pos} best shirt the whole time.
+    push_label: "Raise the alarm on them, and slip in through the chaos."
+    push_text: >-
+      It is against every rule that you were taught. The guards arrive fast. One of the two gets
+      away. The other, the kind one, is looking at you when they take her arms.
+
+detours:
+  - id: fresh_air
+    go: "Step outside for some air."
+    text: >-
+      Cold air, a railing, and quiet. A long way off one window is lit, and somebody in it is
+      washing dishes. For the first time tonight nobody is expecting you to be anybody.
+    take: "Stay for one minute. Let your hands stop shaking."
+    skip: "Go straight back in."
+    effect: rest
+  - id: wrong_pocket
+    go: "Return the wallet you lifted on the way in."
+    text: >-
+      It was habit, nothing more. Inside there is almost no money, and a hospital appointment
+      card for tomorrow morning. Its owner is searching under a table on his hands and knees.
+    take: "Find it for him. Add what you have in your own pocket."
+    skip: "There’s no time."
+    effect: amends
+
+remix:
+  - "Write the scene where the crew plans the job, and let the player choose one tool that matters later."
+  - "Give ${rival} a reason to want ${prize} gone."
+  - "Add a second visit to one of the places, after something there has changed."

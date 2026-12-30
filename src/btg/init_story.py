@@ -113,6 +113,8 @@ def init_story(directory: Path, *, title: str, force: bool = False) -> InitStory
     # IMPORTANT: Use plain replace, not str.format(), because the YAML contains braces like
     # `delta: { warmth: +1 }` which would be interpreted as format placeholders.
     safe_title = title.strip() or "Your Story"
+    # The title sits inside a double-quoted YAML string.
+    safe_title = safe_title.replace("\\", "\\\\").replace('"', '\\"')
     scenes_text = _TEMPLATE_SCENES.replace("{title}", safe_title)
 
     _write_text(scenes_path, scenes_text, force=force)

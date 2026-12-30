@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import secrets
 from pathlib import Path
 from typing import Any
 
@@ -15,8 +16,10 @@ from .engine import (
     available_choices,
     load_story,
     load_story_text,
+    read_story_text,
     render_text,
 )
+from .generate import generate_story, list_genres, write_generated_story
 from .init_story import init_story
 from .lint import has_errors, lint_story
 from .pack import (
@@ -74,8 +77,8 @@ def _load_story_from_source(scenes_path: str, pack_path: str, story_name: str) -
 
     if scenes_path:
         p = Path(scenes_path)
-        text = p.read_text(encoding="utf-8")
-        return text, load_story(p)
+        text = read_story_text(p)
+        return text, load_story_text(text, source=str(p))
 
     if pack_path:
         text = read_pack_story_text(Path(pack_path))
@@ -85,11 +88,22 @@ def _load_story_from_source(scenes_path: str, pack_path: str, story_name: str) -
         p = Path("stories") / story_name / "scenes.yaml"
         if not p.exists():
             raise FileNotFoundError(f"Story not found: {p}")
-        text = p.read_text(encoding="utf-8")
-        return text, load_story(p)
+        text = read_story_text(p)
+        return text, load_story_text(text, source=str(p))
 
     text = load_story_text_default()
     return text, load_story_text(text, source="game_content/scenes.yaml")
+
+
+def _print_next_steps(console: Console, scenes_path: Path) -> None:
+    """Suggest play and lint commands, using --story when the story is in stories/<name>."""
+    parts = scenes_path.parts
+    if len(parts) == 3 and parts[0] == "stories":
+        source = f"--story {parts[1]}"
+    else:
+        source = f"--scenes {scenes_path}"
+    console.print(f"Next: btg play {source}", soft_wrap=True)
+    console.print(f"Then: btg lint --strict {source}", soft_wrap=True)
 
 
 def _slug_from_pack_path(pack_path: Path) -> str:
@@ -266,6 +280,18 @@ def main(argv: list[str] | None = None) -> int:
     initp.add_argument("--title", default="My Story", help="Title to write into scenes.yaml.")
     initp.add_argument("--force", action="store_true", help="Overwrite existing files.")
 
+    genp = sub.add_parser(
+        "generate",
+        help="Generate an editable starter story (offline).",
+        description="Generate an editable starter story, offline. "
+        "The same genre and seed always give the same story.",
+    )
+    genp.add_argument("--genre", required=True, choices=list_genres(), help="Kind of story.")
+    genp.add_argument("--seed", type=int, help="Any whole number. Left out: one is chosen for you.")
+    genp.add_argument("--title", default="", help="Title to use instead of the generated one.")
+    genp.add_argument("--out", default="", help="Folder to create (default: stories/GENRE-SEED).")
+    genp.add_argument("--force", action="store_true", help="Overwrite existing files.")
+
     lspj = sub.add_parser("list-stories", help="List story projects under stories/.")
     lspj.add_argument(
         "--stories",
@@ -337,18 +363,23 @@ def main(argv: list[str] | None = None) -> int:
             console.print(f"[red]ERROR[/red] {e}")
             return 2
         console.print(f"[green]OK[/green] Wrote story template to: {result.directory}")
-        # If the story lives under stories/<name>, suggest the --story shorthand.
+        _print_next_steps(console, result.scenes_path)
+        return 0
+
+    if args.cmd == "generate":
+        seed = secrets.randbelow(1_000_000) if args.seed is None else int(args.seed)
+        out_dir = Path(args.out) if args.out.strip() else Path("stories") / f"{args.genre}-{seed}"
         try:
-            rel = result.scenes_path.relative_to(Path("stories"))
-            story_name = rel.parts[0] if rel.parts else ""
-        except Exception:
-            story_name = ""
-        if story_name:
-            console.print(f"Next: btg play --story {story_name}")
-            console.print(f"Then: btg lint --strict --story {story_name}")
-        else:
-            console.print(f"Next: btg play --scenes {result.scenes_path}")
-            return 0
+            made = generate_story(str(args.genre), seed, title=str(args.title))
+            scenes_path = write_generated_story(out_dir, made, force=bool(args.force))
+        except Exception as e:  # noqa: BLE001
+            console.print(f"[red]ERROR[/red] {e}")
+            return 2
+        console.print(f"[green]OK[/green] Wrote a {made.genre} story to: {out_dir}")
+        console.print(f"Title: {made.title}", markup=False)
+        console.print(f"Seed:  {made.seed}")
+        _print_next_steps(console, scenes_path)
+        return 0
 
     if args.cmd == "pack-story":
         try:

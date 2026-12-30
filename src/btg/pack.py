@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import yaml
 
-from .engine import Story, load_story
+from .engine import Story, has_glob, load_story, merge_includes
 
 PACK_SCHEMA_VERSION = 1
 ZIP_FIXED_DATETIME = (1980, 1, 1, 0, 0, 0)
@@ -130,57 +130,49 @@ def build_pack(story_dir: Path, out_path: Path, *, force: bool = False) -> PackR
     return PackResult(pack_path=out_path, files_written=len(files) + 2, manifest=manifest)
 
 
-def _pack_includes_missing(listed: set[str], scenes_text: str) -> list[str]:
-    """Return include entries from scenes.yaml that are not satisfied by the pack manifest.
+def _glob_match(name: str, pattern: str) -> bool:
+    """Match like pathlib's glob does on disk: `*` stays in one folder, `**` spans folders."""
 
-    We treat the manifest's `files[].path` list as the authoritative payload.
-    Glob patterns are matched against those paths deterministically.
-    """
+    def _match(parts: tuple[str, ...], pats: tuple[str, ...]) -> bool:
+        if not pats:
+            return not parts
+        if pats[0] == "**":
+            return _match(parts, pats[1:]) or (bool(parts) and _match(parts[1:], pats))
+        return (
+            bool(parts) and fnmatch.fnmatchcase(parts[0], pats[0]) and _match(parts[1:], pats[1:])
+        )
+
+    return _match(PurePosixPath(name).parts, PurePosixPath(pattern).parts)
+
+
+def _pack_includes_missing(listed: set[str], scenes_text: str) -> list[str]:
+    """Return `includes:` entries that no file listed in the pack manifest satisfies."""
     try:
         raw = yaml.safe_load(scenes_text)
-    except Exception:
+    except yaml.YAMLError:
         return []
 
-    if not isinstance(raw, dict):
-        return []
-
-    includes = raw.get("includes", [])
-    if includes is None:
-        includes = []
+    includes = raw.get("includes") if isinstance(raw, dict) else None
     if not isinstance(includes, list):
         return []
 
-    def _has_glob(s: str) -> bool:
-        return any(ch in s for ch in ["*", "?", "["])
-
     missing: list[str] = []
     for inc in includes:
-        if not isinstance(inc, str):
+        pattern = inc.strip() if isinstance(inc, str) else ""
+        if not pattern or pattern in missing:
             continue
-        pat = inc.strip()
-        if not pat:
-            continue
-
-        if _has_glob(pat):
-            matches = sorted([p for p in listed if fnmatch.fnmatch(p, pat)])
-            if not matches:
-                missing.append(pat)
-        else:
-            if pat not in listed:
-                missing.append(pat)
-
-    # de-dup preserve order
-    seen: set[str] = set()
-    out: list[str] = []
-    for m in missing:
-        if m in seen:
-            continue
-        seen.add(m)
-        out.append(m)
-    return out
+        found = (
+            any(_glob_match(name, pattern) for name in listed)
+            if has_glob(pattern)
+            else pattern in listed
+        )
+        if not found:
+            missing.append(pattern)
+    return missing
 
 
 def read_pack_scenes_text(pack_path: Path) -> str:
+    """Return the pack's raw scenes.yaml, without merging `includes:`."""
     pack_path = pack_path.expanduser().resolve()
     with ZipFile(pack_path, "r") as z:
         try:
@@ -190,100 +182,31 @@ def read_pack_scenes_text(pack_path: Path) -> str:
     return b.decode("utf-8")
 
 
-def read_pack_story_text(pack_path: Path) -> str:
-    """Read a story from a pack as merged YAML text.
+def _merged_story_text(z: ZipFile) -> str:
+    names = [n for n in z.namelist() if not n.endswith("/")]
+    if "scenes.yaml" not in names:
+        raise ValueError("pack: missing scenes.yaml")
 
-    If the pack's scenes.yaml declares a top-level `includes:` list, referenced files are
-    read from the zip and merged deterministically into one story before parsing.
+    def _read(name: str) -> str:
+        if name not in names:
+            raise ValueError(f"pack: include not found: {name}")
+        return z.read(name).decode("utf-8")
+
+    return merge_includes(
+        _read("scenes.yaml"),
+        source="pack",
+        expand=lambda pattern: sorted(n for n in names if _glob_match(n, pattern)),
+        read=_read,
+    )
+
+
+def read_pack_story_text(pack_path: Path) -> str:
+    """Read a story from a pack as YAML text, with any `includes:` already merged.
 
     This makes `btg play/lint/replay --pack ...` behave the same as loading from disk.
     """
-    pack_path = pack_path.expanduser().resolve()
-    with ZipFile(pack_path, "r") as z:
-        try:
-            root_text = z.read("scenes.yaml").decode("utf-8")
-        except KeyError as e:
-            raise ValueError("pack: missing scenes.yaml") from e
-
-        try:
-            raw = yaml.safe_load(root_text)
-        except Exception as e:  # noqa: BLE001
-            raise ValueError(f"pack: scenes.yaml YAML parse error: {e}") from e
-
-        if not isinstance(raw, dict):
-            return root_text
-
-        includes = raw.get("includes", [])
-        if includes is None:
-            includes = []
-        if not isinstance(includes, list):
-            raise ValueError("pack: scenes.yaml includes must be a list of strings")
-
-        if not includes:
-            return root_text
-
-        def _has_glob(s: str) -> bool:
-            return any(ch in s for ch in ["*", "?", "["])
-
-        def _bad_path(s: str) -> bool:
-            return s.startswith("/") or s.startswith("\\") or ".." in PurePosixPath(s).parts
-
-        names = [n for n in z.namelist() if not n.endswith("/")]
-        merged_scenes: list[object] = []
-        base_scenes = raw.get("scenes", [])
-        if base_scenes is None:
-            base_scenes = []
-        if not isinstance(base_scenes, list):
-            raise ValueError("pack: scenes.yaml root.scenes must be a list")
-        merged_scenes.extend(base_scenes)
-
-        for i, inc in enumerate(includes):
-            if not isinstance(inc, str):
-                raise ValueError(f"pack: includes[{i}] must be a string")
-            pat = inc.strip()
-            if not pat:
-                raise ValueError(f"pack: includes[{i}] must be a non-empty string")
-            if _bad_path(pat):
-                raise ValueError(f"pack: illegal include path: {pat}")
-
-            if _has_glob(pat):
-                matches = sorted([n for n in names if fnmatch.fnmatch(n, pat)])
-                if not matches:
-                    raise ValueError(f"pack: includes[{i}] matched no files: {pat}")
-            else:
-                matches = [pat]
-                if pat not in names:
-                    raise ValueError(f"pack: include not found: {pat}")
-
-            for p in matches:
-                if _bad_path(p):
-                    raise ValueError(f"pack: illegal include path: {p}")
-                try:
-                    inc_text = z.read(p).decode("utf-8")
-                except KeyError as e:
-                    raise ValueError(f"pack: include not found: {p}") from e
-                try:
-                    inc_raw = yaml.safe_load(inc_text)
-                except Exception as e:  # noqa: BLE001
-                    raise ValueError(f"pack: include YAML parse error in {p}: {e}") from e
-
-                if isinstance(inc_raw, dict) and "scenes" in inc_raw:
-                    inc_scenes = inc_raw["scenes"]
-                else:
-                    inc_scenes = inc_raw
-
-                if inc_scenes is None:
-                    continue
-                if not isinstance(inc_scenes, list):
-                    raise ValueError(f"pack: included scenes in {p} must be a list")
-                merged_scenes.extend(inc_scenes)
-
-        raw2 = dict(raw)
-        raw2["scenes"] = merged_scenes
-        raw2.pop("includes", None)
-
-        # Deterministic dump (insertion order preserved).
-        return yaml.safe_dump(raw2, sort_keys=False, allow_unicode=True)
+    with ZipFile(pack_path.expanduser().resolve(), "r") as z:
+        return _merged_story_text(z)
 
 
 def _is_hex_sha256(s: str) -> bool:

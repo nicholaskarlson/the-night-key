@@ -69,7 +69,7 @@ btg lint --strict --story the-night-key
 
 3) **Replay deterministically** (once you have a replay script)
 ```bash
-btg replay --script replays/night-key_path_a.yaml --story the-night-key
+btg replay --script replays/night_key_seed.script --story the-night-key
 ```
 
 4) **Pack and verify** (for sharing)

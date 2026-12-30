@@ -6,6 +6,7 @@ from pathlib import Path
 from .engine import (
     Story,
     load_story_text,
+    read_story_text,
     run,
     scripted_choice_provider,
     transcript_sha256,
@@ -75,7 +76,7 @@ def replay_from_file(
     script: list[int],
     max_steps: int = 400,
 ) -> tuple[GameState, list[str], str, str]:
-    story_text = story_path.read_text(encoding="utf-8")
+    story_text = read_story_text(story_path)
     return replay_from_text(
         story_text,
         start_override=start_override,

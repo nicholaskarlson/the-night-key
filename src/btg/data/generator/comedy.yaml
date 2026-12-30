@@ -1,0 +1,505 @@
+# Story kit for `btg generate --genre comedy`.
+# How kits work, and how to add your own: docs/generator.md
+about: "Something essential has gone missing, the guests are arriving, and it may be your fault."
+
+cast: # ally, rival and third are drawn from this list, never the same name twice
+  - { name: Mabel, sub: she, obj: her, pos: her }
+  - { name: Clive, sub: he, obj: him, pos: his }
+  - { name: Bernadette, sub: she, obj: her, pos: her }
+  - { name: Rupert, sub: he, obj: him, pos: his }
+  - { name: Dolores, sub: she, obj: her, pos: her }
+  - { name: Nigel, sub: he, obj: him, pos: his }
+  - { name: Winnie, sub: she, obj: her, pos: her }
+  - { name: Gordon, sub: he, obj: him, pos: his }
+
+look_label: "Take one calm look around, like a professional."
+meet_label: "Run to ${ally}, ${ally_role}."
+meet_text: >-
+  ${Ally} is ${ally_role}, and is holding a clipboard upside down. “Everything is under
+  control,” ${ally_sub} says, in the voice of a person standing in front of a fire. “How are
+  you? How is ${prize}?”
+
+  This is the moment to tell the truth. There is also the other option.
+confide_label: "Tell ${ally} that ${prize} is gone."
+distance_label: "Say ${prize} is “resting”, and save your energy."
+finish_label: "Straighten your jacket and walk to ${final_place}."
+refuse_text: >-
+  ${Ally} puts down the clipboard. “I have been keeping a list of everybody you were awful to
+  today,” ${ally_sub} says. “I had to turn the page over.” ${Ally_sub} takes one step back and
+  begins, very slowly, to clap. You are on your own.
+walk_label: "Fake a phone call and leave through the hedge."
+walk_text: >-
+  “Yes,” you say into your phone, which is off. “Surgery? Tonight? I’m on my way.” You go
+  through the hedge with dignity, and then with less dignity, and then with scratches.
+
+  They tell the story every year. In the current version you are carried off by an owl. You have
+  decided not to correct it.
+
+settings:
+  - id: fete
+    name: "the Little Tipping village fête"
+    at: "at the Little Tipping fête"
+    prize: "the prize marrow"
+    titles: ["The Marrow of Little Tipping", "A Vegetable of Some Importance", "Best in Show"]
+    ally_role: "the head of the tea tent"
+    rival_role: "last year’s runner-up"
+    final_place: "the judging table"
+    back_label: "Go back to the main lawn."
+    opening: >-
+      The prize marrow of Little Tipping weighs thirty-one kilograms, has its own insurance, and
+      was put in your care at breakfast. It is now ten to three. The judging is at three. You
+      are looking at an empty velvet cushion.
+
+      ${Third}, who has judged vegetables on television, is coming up the drive in an
+      open-topped car, waving.
+    hub: >-
+      On the main lawn the brass band is playing something that it has not finished learning.
+      ${Rival}, ${rival_role}, smiles at you with a great many teeth. You are standing in front
+      of the cushion with your arms out, like somebody selling carpets.
+    places:
+      - id: tea_tent
+        go: "Investigate the tea tent."
+        text: >-
+          Forty scones, one urn, and a silence that falls the instant you walk in. Somebody has
+          cut the cucumber sandwiches very, very thick.
+        careful: "Accept a scone, and compliment everyone until they crack."
+        corner: "Shout “Gas leak!” and search the empty tent."
+        found: "It is under the tea cosy. Nothing innocent is ever under a tea cosy."
+      - id: pet_show
+        go: "Question the pet show."
+        text: >-
+          Eleven dogs, one tortoise, and a boy with a jar who says that his is invisible. The
+          dogs are looking at each other the way people do when somebody has asked who finished
+          the milk.
+        careful: "Interview the owners in order of size."
+        corner: "Bribe the dogs with somebody else’s sausages."
+        found: "The tortoise has been sitting on it the whole time."
+      - id: tombola
+        go: "Check the tombola."
+        text: >-
+          First prize, a bottle of sherry. Second prize, a better bottle of sherry. The raffle
+          drum is far too heavy, and it is humming.
+        careful: "Buy tickets, honestly, until your number comes up."
+        corner: "Tip out the whole drum and blame a scout."
+        found: "It is stuck to the bottom of the drum with jam."
+      - id: vicarage
+        go: "Try the vicarage garden."
+        text: >-
+          The vicar is up a ladder and does not wish to discuss why. There is a wheelbarrow
+          below him with a single, very large, very recent dent in it.
+        careful: "Hold the ladder, and wait. Vicars always talk in the end."
+        corner: "Take the ladder away until he tells you."
+        found: "“I was going to mention it on Sunday,” says the vicar, and passes it down."
+  - id: wedding
+    name: "the wedding of the year"
+    at: "at the wedding"
+    prize: "the wedding cake"
+    titles: ["Five Tiers and No Cake", "Speak Now", "Something Borrowed, Something Eaten"]
+    ally_role: "the wedding planner"
+    rival_role: "the caterer you did not hire"
+    final_place: "the top table"
+    back_label: "Go back to the ballroom."
+    opening: >-
+      It had five tiers. It had sugar swans. It came in through the kitchen at noon, and six
+      people signed for it. You have now opened every door in the building, and you can say with
+      confidence that there is no wedding cake behind any of them.
+
+      ${Third}, guest of honour and famous critic of cakes, has just asked to be seated near it.
+    hub: >-
+      In the ballroom two hundred people are starting to look for a knife and something to use
+      it on. ${Rival}, ${rival_role}, is standing by the doors in a clean apron, humming. The
+      string quartet has noticed your face and moved to a minor key.
+    places:
+      - id: kitchen
+        go: "Investigate the kitchen."
+        text: >-
+          Everyone is suddenly very busy with parsley. There is a trail of icing sugar that goes
+          from the cold room to the back stairs, and it has been swept. Badly. By somebody with
+          very small feet.
+        careful: "Put on a hat and peel potatoes until they trust you."
+        corner: "Announce a surprise health inspection."
+        found: "It turns up in the drawer with the string, the batteries and the dead pens."
+      - id: photo_booth
+        go: "Check the photo booth."
+        text: >-
+          The booth has been taking a picture every ten seconds since noon, whether or not there
+          was anybody in it. The strips have piled up on the floor like autumn.
+        careful: "Go through all four hundred photographs in order."
+        corner: "Shake the machine until something falls out."
+        found: "Between two uncles pulling faces, there it is."
+      - id: cloakroom
+        go: "Search the cloakroom."
+        text: >-
+          Ninety coats, one attendant, and a pram without a baby in it. The attendant says that
+          it is “somebody’s pram”, which you feel is a very low standard of information.
+        careful: "Check the tickets against the coats, politely."
+        corner: "Tell the attendant there is a grandmother stuck in the lift."
+        found: "It has been checked in under the name of Smith. It has its own hanger."
+      - id: car_park
+        go: "Look round the car park."
+        text: >-
+          Somebody has decorated the wrong car. It says JUST MARRIED, and a man is sitting
+          inside it, on his own, looking thoughtful.
+        careful: "Get in beside him and ask him how he is."
+        corner: "Let down his tyres until he tells you what he saw."
+        found: "“They dropped this,” he says. “I assumed that it was symbolic.”"
+  - id: telethon
+    name: "the Channel 9 telethon"
+    at: "at Channel 9"
+    prize: "the giant cheque"
+    titles: ["Live in Ten", "Please Stand By", "The Channel 9 Telethon"]
+    ally_role: "the floor manager"
+    rival_role: "the host of the other telethon"
+    final_place: "the main stage"
+    back_label: "Go back to the studio floor."
+    opening: >-
+      The giant cheque is three metres long. It is made of cardboard. It is the only thing you
+      were asked to look after during this twenty-hour broadcast, and with one hour to go there
+      is a rectangle of clean floor where it used to be.
+
+      ${Third}, who is here to present it live to the nation, would like to hold it “just to get
+      the feel”.
+    hub: >-
+      On the studio floor a man is juggling to fill time, and has run out of things to juggle.
+      ${Rival}, ${rival_role}, has “just dropped in to wish everybody luck”. The clock says
+      fifty-one minutes. The clock has always been a bit of a bully.
+    places:
+      - id: green_room
+        go: "Search the green room."
+        text: >-
+          A magician, a choir, and a man who does bird noises are all sharing one plate of
+          biscuits. The rabbit is missing. Nobody has brought this up.
+        careful: "Ask the man who does bird noises. Be patient. He answers in character."
+        corner: "Tell them that only one act is going on, and let them fight."
+        found: "The magician produces it from behind your ear and is as surprised as you are."
+      - id: costume_store
+        go: "Try the costume store."
+        text: >-
+          There are nine bear suits on the rail, and a label that says TEN BEARS. Somewhere in
+          the building, somebody is much too warm.
+        careful: "Count the bears again, and then follow the fluff."
+        corner: "Set off the sprinklers and wait for a wet bear."
+        found: "It is in the pocket of the tenth bear. You had not known that bears had pockets."
+      - id: control_room
+        go: "Talk to the control room."
+        text: >-
+          A hundred and six buttons, and one of them is covered by an upturned mug that says DO
+          NOT. The director has been awake since Friday and calls you “Mum”.
+        careful: "Watch the tapes back with the director, and hold his hand."
+        corner: "Lift the mug and press it."
+        found: "On camera four, for two whole seconds, you can see somebody put it down behind the tape machine."
+      - id: phone_bank
+        go: "Ask at the phone bank."
+        text: >-
+          Thirty volunteers and thirty telephones. One of the callers has been on the line for
+          six hours, and has started to tell a volunteer how to live her life. She is taking
+          notes.
+        careful: "Sit down, answer a phone, and listen to the gossip."
+        corner: "Pull out the plug, and ask thirty bored people."
+        found: "“Oh, that,” says the volunteer at the end. “I’ve been using it as a coaster.”"
+
+twists:
+  - id: goat
+    summary: "Nobody stole ${prize}. A goat called Gerald has it, and ${rival} knows, because Gerald is ${rival_pos} goat."
+    omen: >-
+      You take one calm look around, like a professional. Everything is as it ought to be,
+      except for one thing at the edge of your vision, which is chewing. When you turn your head
+      it has gone.
+    who:
+      flag: found_goat_collar
+      text: >-
+        It is a collar with a small brass tag: “GERALD. If found, please do not feed. If fed,
+        please do not telephone.” The number on the back is ${rival}’s.
+    why:
+      flag: found_goat_rosette
+      text: >-
+        It is a rosette, half eaten, and a letter from a goat trainer. “Dear ${rival}, he will
+        only steal to order, and only for custard creams. I want it on record that I advised
+        against this.”
+    how:
+      flag: found_biscuit_map
+      text: >-
+        It is a map, drawn by somebody with a plan. There is a custard cream inked in at every turn. The
+        line goes under the fence, round the back, and straight on in the direction of
+        ${final_place}.
+      label: "Follow the custard creams on your hands and knees."
+      result: >-
+        You come out from under a tablecloth, nose to nose with a large white goat. Beside him,
+        almost untouched, is ${prize}. He looks at you. He looks at the last custard cream,
+        which is in your hand. You both understand that this is a negotiation.
+    finale: >-
+      Everyone has turned to look at you ${at_setting}. ${Third} is smiling, with ${third_pos}
+      arms open and ready. ${Rival} has started a slow countdown under ${rival_pos} breath. From
+      somewhere under ${final_place} comes a small, contented burp.
+    quiet:
+      label: "Trade Gerald the last custard cream. Say nothing to anybody."
+      text: >-
+        It takes four seconds. Goat, biscuit, ${prize}, tablecloth. You stand up with your arms
+        full just as the applause starts, and only one corner of it is damp.
+
+        “Remarkable texture,” says ${third}. ${Rival} is staring at the tablecloth. The
+        tablecloth burps. You and Gerald send each other cards at Christmas.
+    together:
+      label: "Give ${ally} the collar, and let ${ally_obj} call Gerald by name."
+      text: >-
+        ${Ally} has a voice that can stop traffic. “GERALD!” There is a pause. Then the goat
+        comes out through the middle of everything, wearing most of the decorations, and goes
+        straight to ${rival} with an expression of total love.
+
+        ${Third} laughs until ${third_sub} has to sit down. ${Prize} is awarded, slightly
+        chewed, to the goat. ${Ally} is asked to do it again next year.
+    alone:
+      label: "Hold up the collar and accuse a goat, in public."
+      text: >-
+        You hear yourself say the words “the goat was working for somebody.” You hear the
+        silence after it. It is a good, long silence, with a cough in it.
+
+        You are completely right. It takes until Thursday to prove it. In the photograph on the
+        front page you are pointing at a goat, and the goat looks innocent.
+    bargain:
+      label: "Tell ${rival} you know about the custard creams. Name your price."
+      text: >-
+        “Nobody has to hear about the trainer,” you murmur. “Or the invoice.” ${Rival} goes the
+        colour of milk. Within a minute ${prize} is back in its place, and ${rival} is telling
+        everybody what a wonderful job you have done.
+
+        You own a third of a goat now. You are not sure that you won.
+    wrong:
+      label: "Point at ${third} and shout “Thief!”"
+      text: >-
+        It is a bold choice. ${Third} has never been called a thief before. ${Third_sub} has
+        been called many other things, on television, and has a lawyer for each of them.
+
+        As they lead you away, you pass a goat eating a corner of ${prize}. You try to tell
+        somebody. You really do try.
+  - id: stage_fright
+    summary: "${Third} hid ${prize} because ${third_sub} is terrified of the ceremony."
+    omen: >-
+      You take one calm look around, like a professional. In the reflection of the tea urn you
+      catch sight of ${third}, who thinks that nobody is looking. ${Third_sub} is breathing into
+      a paper bag.
+    who:
+      flag: found_cue_cards
+      text: >-
+        It is a set of cue cards in ${third}’s handwriting. Card one: “Hello.” Card two: “Do not
+        faint.” Card three: “If all else fails, hide ${prize} and they will have to cancel.”
+    why:
+      flag: found_old_review
+      text: >-
+        It is a cutting from a local newspaper, years old. “The evening ended when ${third},
+        aged nine, was sick into a tuba.” It has been folded and unfolded so many times that it
+        is nearly cloth.
+    how:
+      flag: found_trapdoor_key
+      text: >-
+        It is a key with a paper label: “TRAPDOOR. Under ${final_place}. Good place to have a
+        cry.” Several different people have added ticks.
+      label: "Take the trapdoor under ${final_place}."
+      result: >-
+        It is quite cosy down there. There is a cushion, a lamp and half a sandwich. There is
+        also ${prize}, tucked up neatly in a blanket, with a note pinned on to it that says “I
+        am so sorry.”
+    finale: >-
+      ${Third} is at ${final_place}, smiling the smile of a person being held up by their own
+      jacket. Everybody is waiting. ${Rival} has already put ${rival_pos} hand up to ask a
+      question, and you can tell from ${rival_pos} face that it is about ${prize}.
+    quiet:
+      label: "Bring it up through the trapdoor, and whisper “Just say hello.”"
+      text: >-
+        ${Prize} rises out of the floor in a cloud of dust. The crowd gasps. It is the best
+        entrance that anybody has ever seen, and nobody is looking at ${third} at all.
+
+        “Hello,” says ${third}. It turns out that this is enough. Later ${third_sub} sends you a
+        signed photograph. All it says is “Hello.”
+    together:
+      label: "Have ${ally} start a sing-song while you talk to ${third}."
+      text: >-
+        ${Ally} knows one song, and it has nineteen verses, and a dance. By verse six there is
+        nobody left who remembers why they came. You sit on the floor beside ${third} and you
+        share the paper bag.
+
+        At verse nineteen ${third_sub} stands up, goes out there and joins in. Badly. It is a
+        triumph. ${Prize} is found by a child, who is allowed to keep it.
+    alone:
+      label: "Read the cue cards to the crowd."
+      text: >-
+        You had thought that it would help. By card three nobody is laughing. ${Third} is
+        looking at you as if you were a tuba.
+
+        Then an old man at the back shouts, “I was sick on a bishop!” and somebody else shouts
+        something worse. It goes on for an hour. ${Third} does not thank you, exactly. But
+        ${third_sub} stays until the end.
+    bargain:
+      label: "Show ${third} the cutting. Suggest a small favour."
+      text: >-
+        “What do you want?” whispers ${third}. You had not thought that far ahead. You ask for a
+        signed photograph and a good review, and you get both, and ${prize} is back in one
+        minute.
+
+        The review says that you are “resourceful”. Whenever you read it, you can hear a tuba.
+    wrong:
+      label: "Accuse ${rival}, who has it coming anyway."
+      text: >-
+        ${Rival} is innocent, for once, and is so moved by the experience that ${rival_sub}
+        makes a speech about it. It lasts for forty minutes. There are gestures.
+
+        ${Third} slips out during the gestures. ${Prize} is never found. A trapdoor somewhere is
+        starting to smell.
+  - id: it_was_you
+    summary: "The player moved ${prize} at six in the morning, half asleep, and forgot."
+    omen: >-
+      You take one calm look around, like a professional. There is a sticky note on your own
+      back. You have no idea how long it has been there. It says “DON’T FORGET!!” and nothing
+      else.
+    who:
+      flag: found_own_note
+      text: >-
+        It is a note, written at six o’clock this morning. “Have moved ${prize} somewhere MUCH
+        safer. Will definitely remember where.” It is signed. You look at the signature for some
+        time. It is yours.
+    why:
+      flag: found_burglar_leaflet
+      text: >-
+        It is a leaflet that ${rival} has been handing out: “IS YOUR PRIZE SAFE? Thieves strike
+        at SEVEN.” You remember it now. You remember reading it at five to six, on no sleep and
+        four coffees.
+    how:
+      flag: found_labelled_key
+      text: >-
+        It is a cupboard key with a label on it, in handwriting which is starting to look
+        horribly familiar: “VERY CLEVER HIDING PLACE. Behind ${final_place}. Well done, you.”
+      label: "Open the Very Clever Hiding Place."
+      result: >-
+        It is a broom cupboard. In it, wrapped in your own dressing gown, is ${prize}. There is
+        one more note. “Told you I’d remember,” it says, and there is a small drawing of you
+        with a crown on.
+    finale: >-
+      There is no more time. You are standing at ${final_place}, and the whole crowd is there.
+      ${Rival} says, in a carrying voice, “I do hope that you’ve found the person responsible.”
+      ${Third} leans forward, very interested.
+    quiet:
+      label: "Produce ${prize} with a flourish, and never speak of it."
+      text: >-
+        “Security,” you say, tapping the side of your nose. The crowd murmurs. ${Third} writes
+        something down. ${Rival} looks at the dressing-gown cord which is still tied around
+        ${prize}, and says nothing, because what could anybody say?
+
+        You are asked to do security for the whole county. You buy a very large notebook.
+    together:
+      label: "Hand ${ally} your own note, and confess."
+      text: >-
+        ${Ally} reads it. ${Ally_pos} shoulders begin to shake. You think ${ally_sub} is crying,
+        and then ${ally_sub} hands you a second note: “Have hidden the spare one in case that
+        idiot loses the first.” It is dated yesterday.
+
+        You go and get both of them. The crowd believes that it was planned. You and ${ally}
+        have not been able to look at each other since without having to leave the room.
+    alone:
+      label: "Clear your throat, and say “It was me.”"
+      text: >-
+        You tell them all of it: the leaflet, the coffee, the drawing of the crown. It is the
+        first true thing that anybody has said into that microphone all day.
+
+        There is a silence, and then ${third} starts to clap. Somebody goes to look in the broom
+        cupboard, and comes back with ${prize}, which is wearing your dressing gown. By the
+        spring you are the mayor.
+    bargain:
+      label: "Tell ${rival} that ${rival_pos} leaflet caused all of this."
+      text: >-
+        You use the words “liable” and “my cousin, who is a solicitor”. You do not have a
+        cousin. ${Rival} pays for a replacement on the spot, in cash, and carries it in
+        personally.
+
+        That night you go and get the real one out of the broom cupboard. There are now two. You
+        sit and look at them. Four coffees. That’s all it was.
+    wrong:
+      label: "Blame a mysterious stranger with a moustache."
+      text: >-
+        You describe him so well. The hat. The limp. The cruel laugh. By four o’clock there are
+        posters up. By five they have arrested a man called Ken.
+
+        Ken is very nice about it. You visit him on Sundays. One day he asks you what the
+        thief’s handwriting was like, and you have to go and stand outside for a bit.
+
+complications:
+  - id: live_microphone
+    text: >-
+      “And here they are now!” booms a loudspeaker. Somebody has given you a microphone, and
+      turned you round to face the crowd. ${Rival} has moved in front of the way to
+      ${final_place} and is not planning to move back. “A few words?” ${rival_sub} says.
+    foresee_label: "You noticed where the plug is. Step on it."
+    foresee_text: >-
+      It was the only useful thing that you learned in your one calm look around: a grey cable,
+      a loose plug, and a puddle. You put your foot down. There is a pop. In the confusion you
+      stroll past ${rival}, mouthing a very moving speech.
+    ally_label: "Throw the microphone to ${ally}."
+    ally_text: >-
+      ${Ally} has been afraid of public speaking since school. ${Ally_sub} looks at the
+      microphone. ${Ally_sub} looks at you. “So,” says ${ally} to the entire crowd, “who here
+      has ever owned a boat?” It is the bravest thing that you have ever seen.
+    push_label: "Tell the crowd that ${rival} has something to confess."
+    push_text: >-
+      The crowd turns. ${Rival} opens ${rival_pos} mouth, shuts it, and to your amazement begins
+      to confess to something about a caravan. It is quite sad. You leave during the worst part
+      of it.
+  - id: scout_troop
+    text: >-
+      A line of very small scouts is blocking the way to ${final_place}. They are collecting for
+      a minibus. They have a rope, they have whistles, and they have clearly done this before.
+      “Nobody passes,” says the smallest one, “without doing a knot.”
+    foresee_label: "You saw their leader asleep in a deckchair. Mention it."
+    foresee_text: >-
+      “It would be a shame,” you say, “if somebody woke him up and told him who drew the glasses
+      on him.” The smallest scout goes pale. The rope drops. “We never saw you,” she says, and
+      salutes.
+    ally_label: "Offer them ${ally}, for practice."
+    ally_text: >-
+      “I did a course,” ${ally} says. ${Ally_sub} did not do a course. When you look back there
+      is only a cocoon with a clipboard sticking out of it, and one thumb, which is up.
+    push_label: "Tell them the minibus has been cancelled."
+    push_text: >-
+      Eleven lower lips begin to go. One whistle gives a tiny, wet peep. You step across the
+      rope in the most terrible silence of your adult life.
+  - id: decoy
+    text: >-
+      Someone has made a fake. It is standing at the entrance to ${final_place} with a sheet
+      over it, and ${rival} is standing beside it with one hand on the sheet. “I took the
+      liberty,” ${rival_sub} says. “Shall we?” It is papier mâché. You can see a bit of the
+      crossword.
+    foresee_label: "You watched ${rival} buy the glue. Ask about the glue."
+    foresee_text: >-
+      “Is it dry?” you ask, in a friendly way. ${Rival} tries to take ${rival_pos} hand off the
+      sheet. ${Rival} goes on trying. You leave ${rival_obj} there, attached, and walk around.
+    ally_label: "Ask ${ally} to trip."
+    ally_text: >-
+      “I don’t trip,” says ${ally}. “I have never tripped.” Then ${ally_sub} sighs, and takes a
+      run-up. You hear the impact from round the corner. You hear somebody shout, “Is it meant
+      to be hollow?”
+    push_label: "Unveil it yourself, and say that a child made it."
+    push_text: >-
+      “Ahhh,” says the crowd. ${Rival} is trapped. ${Rival_sub} made it. It took ${rival_obj}
+      three days. You see ${rival_pos} chin wobble as everybody agrees that it is marvellous,
+      for a six-year-old.
+
+detours:
+  - id: cup_of_tea
+    go: "Have a very quick cup of tea."
+    text: >-
+      There is no situation so bad that it cannot wait for four minutes. A lady you have never
+      met puts a cup in your hand and says, “Whatever it is, dear, it’s only that.”
+    take: "Drink it. Have the biscuit too."
+    skip: "Refuse, in a high voice."
+    effect: rest
+  - id: small_apology
+    go: "Apologise to the man you ran over with a trolley."
+    text: >-
+      He is sitting on a step with one shoe off. You had shouted “Sorry!” over your shoulder,
+      but you had shouted it in the tone of voice that people use for “Move!”
+    take: "Say it again, properly, and find his other shoe."
+    skip: "Shout “Sorry!” again."
+    effect: amends
+
+remix:
+  - "Give the crowd one heckler who turns up in every act."
+  - "Add a second lie, and make the player keep track of both of them."
+  - "Write a sixth place to search, where nothing at all is wrong, and make that suspicious."
