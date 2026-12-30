@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Cross-platform Python text game (proof-first) with deterministic share artifacts."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "Nicholas Elliott Karlson"}]
 dependencies = [
   "pyyaml>=6.0,<7",
@@ -34,7 +35,7 @@ where = ["src"]
 include = ["btg*"]
 
 [tool.setuptools.package-data]
-btg = ["data/*.yaml"]
+btg = ["data/*.yaml", "data/generator/*.yaml"]
 
 [tool.ruff]
 line-length = 100

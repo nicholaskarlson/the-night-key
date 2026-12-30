@@ -1,0 +1,497 @@
+# Story kit for `btg generate --genre mystery`.
+# How kits work, and how to add your own: docs/generator.md
+about: "Someone has vanished, and you have one night to find out why."
+
+cast: # ally, rival and third are drawn from this list, never the same name twice
+  - { name: Ines, sub: she, obj: her, pos: her }
+  - { name: Tobias, sub: he, obj: him, pos: his }
+  - { name: Maren, sub: she, obj: her, pos: her }
+  - { name: Anton, sub: he, obj: him, pos: his }
+  - { name: Priya, sub: she, obj: her, pos: her }
+  - { name: Callum, sub: he, obj: him, pos: his }
+  - { name: Odette, sub: she, obj: her, pos: her }
+  - { name: Farid, sub: he, obj: him, pos: his }
+
+look_label: "Look around before you talk to anyone."
+meet_label: "Start with ${ally}, ${ally_role}."
+meet_text: >-
+  ${Ally} is ${ally_role}, and has the look of a person who has answered the same question four
+  times tonight. “Everyone keeps asking what I saw,” ${ally_sub} says. “Nobody has asked what I
+  think.”
+
+  You could use a friend here. You could also be talking to the last person who saw ${third}.
+confide_label: "Tell ${ally} everything you know so far."
+distance_label: "Thank ${ally_obj}, share nothing, and save your strength."
+finish_label: "Go to ${final_place} and finish this."
+refuse_text: >-
+  ${Ally} does not move. “I watched how you worked tonight,” ${ally_sub} says. “The locks. The
+  lies. You want me to stand next to that?” ${Ally_sub} steps back, just one step, but it is
+  enough. Whatever you say next, you will be saying it by yourself.
+walk_label: "Say you found nothing, and let it go."
+walk_text: >-
+  You tell them the trail went cold. They are almost grateful. By morning the story has already
+  hardened into something people repeat, with your name in it as the one who looked and found
+  nothing.
+
+  Weeks later you see a stranger in a crowd with ${third}’s way of walking. You do not follow.
+
+settings:
+  - id: ferry
+    name: "the night ferry Corrigan"
+    at: "aboard the Corrigan"
+    titles: ["The Last Crossing", "One Passenger Short", "The Corrigan Manifest"]
+    ally_role: "the purser"
+    rival_role: "the first mate"
+    final_place: "the captain’s cabin"
+    back_label: "Go back to the lounge."
+    opening: >-
+      The Corrigan is two hours from port when the cabin keys are counted and come up one short.
+      ${Third} boarded at dusk, ordered tea, and has not been seen since. The sea is flat. The
+      lifeboats are all in place.
+
+      You used to carry a badge, and the captain has heard about it. Find out what happened
+      before the ship docks and everyone walks away.
+    hub: >-
+      The passenger lounge has become a room where everyone pretends to read. ${Rival},
+      ${rival_role}, passes the window for the third time. The lights of the harbour are a thin
+      line, and getting thicker.
+    places:
+      - id: car_deck
+        go: "Go down to the car deck."
+        text: >-
+          Forty cars tick as they cool. One of them has its interior light on, very faintly, as
+          if a door was closed in a hurry and did not quite catch.
+        careful: "Check every car, row by row."
+        corner: "Force the lit car’s door and search it."
+        found: "Under the driver’s seat, pushed back as far as an arm could reach, there is something wrapped in a scarf."
+      - id: radio_room
+        go: "Climb to the radio room."
+        text: >-
+          The operator is on a break that has lasted too long. The headset is still warm. The
+          log book is open, and a page has been removed with great care.
+        careful: "Shade the next page with a pencil and work out what was written."
+        corner: "Take the operator’s locker key from its hook."
+        found: "It leads you to a locker with no name on it, and to what somebody left inside."
+      - id: galley
+        go: "Look in on the galley."
+        text: >-
+          The cook is scrubbing a clean pan. A single tray sits apart from the others: tea for
+          one, untouched, with the saucer turned upside down on top.
+        careful: "Help with the washing up until the cook starts talking."
+        corner: "Tell the cook the captain has already told you everything."
+        found: "The cook sighs, reaches behind the flour bin, and hands you something “that was left for whoever came asking.”"
+      - id: chart_room
+        go: "Try the chart room."
+        text: >-
+          Tonight’s course is drawn in blue. Over it, in pencil, somebody has drawn a second
+          line that leaves the first one for eleven minutes and then comes back.
+        careful: "Compare the pencil line with the ship’s clock and the log."
+        corner: "Pocket the chart and go through the drawers."
+        found: "The bottom drawer has a false back. Behind it, something has been waiting."
+  - id: library
+    name: "Larkhill Library"
+    at: "at Larkhill Library"
+    titles: ["Closed for the Storm", "The Larkhill Overdue", "Quiet Past Midnight"]
+    ally_role: "the night archivist"
+    rival_role: "the head trustee"
+    final_place: "the trustees’ room"
+    back_label: "Go back to the front desk."
+    opening: >-
+      The storm has closed the bridge, so nobody can leave Larkhill Library until morning. That
+      ought to make it simple. Eleven people signed in this evening. Ten are drinking bad coffee
+      in the foyer. The eleventh, ${third}, left a coat, an umbrella and an open book, and is
+      gone.
+
+      You write about unsolved cases for a living. Tonight, everybody is looking at you.
+    hub: >-
+      Rain works at the skylight. Somebody has lined up the coffee cups in order of size.
+      ${Rival}, ${rival_role}, has said “I’m sure there is an explanation” often enough that it
+      has started to sound like a warning.
+    places:
+      - id: map_room
+        go: "Visit the map room."
+        text: >-
+          Long flat drawers, each labelled in brown ink. One label is new. It says the drawer is
+          empty, which is an odd thing to bother writing down.
+        careful: "Go through the drawers in order, one sheet at a time."
+        corner: "Snap the lock on the “empty” drawer."
+        found: "Between two maps of a coastline that no longer exists, somebody has hidden something recent."
+      - id: book_lift
+        go: "Inspect the old book lift."
+        text: >-
+          The book lift has been out of use for years, according to the sign. The rope is new.
+          The dust on the floor of the car has been brushed aside in the shape of somebody
+          sitting down.
+        careful: "Test the rope, then lower the car and follow it down."
+        corner: "Cut the safety catch and haul the car up by force."
+        found: "Caught in the pulley housing, where it must have slipped from a pocket, is something small enough to miss."
+      - id: reading_room
+        go: "Search the reading room."
+        text: >-
+          ${Third}’s chair is pushed in. That bothers you. People who leave in a hurry do not
+          push in their chairs. People who are carried out certainly do not.
+        careful: "Read the open book, and every slip of paper in it."
+        corner: "Search the other guests’ bags while they are at the coffee."
+        found: "It takes a while to see it, because it has been used as a bookmark."
+      - id: basement_stacks
+        go: "Go down to the basement stacks."
+        text: >-
+          The lights down here run on a timer. You get forty seconds, then a click, then the
+          dark, then the long walk to the next switch. Someone has been here tonight: one bulb
+          is still warm.
+        careful: "Walk every aisle, switch by switch."
+        corner: "Prop the fire door open and flood the place with light, alarm or no alarm."
+        found: "At the end of the last aisle, on a shelf of water-damaged hymnals, sits something perfectly dry."
+  - id: theatre
+    name: "the Orpheum Theatre"
+    at: "at the Orpheum"
+    titles: ["The Understudy’s Exit", "No One Left the Orpheum", "House Lights Down"]
+    ally_role: "the stage manager"
+    rival_role: "the producer"
+    final_place: "the rehearsal room"
+    back_label: "Go back to the wings."
+    opening: >-
+      At the end of the second act ${third} walked into the wings, to applause, and did not walk
+      out the other side. The third act was cancelled. The audience was told it was a fever.
+
+      The doors are watched. Nobody has left. You were hired to review the play, and it is now
+      the only thing about the evening you are not going to write about.
+    hub: >-
+      Without an audience the wings feel like the inside of a clock. ${Rival}, ${rival_role}, is
+      on the telephone, saying “tomorrow night, without fail” to somebody who does not sound
+      convinced.
+    places:
+      - id: prop_store
+        go: "Search the prop store."
+        text: >-
+          Six telephones, a stuffed heron, a guillotine that folds flat. Everything here is a
+          copy of something. You are looking for the one object that is real.
+        careful: "Check each shelf against the prop list."
+        corner: "Break open the locked trunk."
+        found: "It is lying in plain sight among the fakes, which is exactly where you would put it."
+      - id: lighting_rig
+        go: "Climb to the lighting rig."
+        text: >-
+          From up here the stage is a small bright box. One lamp has been turned away from it,
+          to point at a patch of blank wall that is not blank at all: there is a door painted to
+          match.
+        careful: "Trace the cables and work out who moved the lamp, and when."
+        corner: "Swing across on the rope and kick the painted door in."
+        found: "Somebody spent time up here. They left something behind, tucked into a coil of cable."
+      - id: box_office
+        go: "Try the box office."
+        text: >-
+          Tonight’s takings are counted and banded. The seating plan is pinned up beside them.
+          One seat in the front row is marked sold every night for a month, and never once
+          collected.
+        careful: "Match the ticket stubs with the seating plan."
+        corner: "Take the cash box key from the drawer and open the safe."
+        found: "The missing ticket is here, and so is the thing it was paper-clipped to."
+      - id: dressing_room
+        go: "Look in ${third}’s dressing room."
+        text: >-
+          The mirror bulbs are still on. The costume is on its hanger, buttoned up. Flowers from
+          three admirers stand in water. A fourth bunch is in the bin, with the card torn in
+          half.
+        careful: "Put the card back together, and look for what else was thrown away."
+        corner: "Slit the lining of the dressing-table chair."
+        found: "Whoever hid this trusted nobody to find it by accident."
+
+twists:
+  - id: walked_away
+    summary: "${Third} was not taken. ${Third_sub} planned the disappearance to escape ${rival}, who has been stealing."
+    omen: >-
+      You take a slow turn around the place and count the exits. One small thing snags: ${third}
+      left a coat behind, but the pockets have been emptied and turned back in, neatly. That is
+      not something done in a panic.
+    who:
+      flag: found_farewell
+      text: >-
+        It is a letter in ${third}’s own hand, dated yesterday. “By the time this is read I will
+        have walked out on my own two feet. Please do not let ${rival} tell you I was troubled.”
+    why:
+      flag: found_ledger
+      text: >-
+        It is a pocket ledger. Two columns, two sets of numbers, and the gap between them grows
+        every month. ${Rival}’s initials sit beside each of the larger ones.
+    how:
+      flag: found_staff_jacket
+      text: >-
+        It is a staff jacket, a size too big, with ${third}’s glasses in the pocket. Nobody
+        looks twice at a staff jacket. Nobody looked twice tonight.
+      label: "Put on the staff jacket and walk straight through."
+      result: >-
+        You pull the collar up and carry an empty box. Two people step aside for you without
+        raising their eyes. That is how ${third} did it, and it takes you to the same place: a
+        door that does not latch, with a light behind it.
+    finale: >-
+      ${Rival} is waiting in ${final_place} with a statement already typed. It says that
+      ${third} was unwell and that nobody is to blame. There is a space at the bottom for your
+      signature, and a pen beside it.
+    quiet:
+      label: "Leave ${rival} waiting. Go to ${third} first."
+      text: >-
+        ${Third} is sitting on an upturned crate with a packed bag, ready to run from whoever
+        opened the door. You hold up both hands. “I know how you got out,” you say. “Tell me
+        what you need.”
+
+        It turns out to be small: twenty minutes, and somebody to post an envelope. By the time
+        ${rival} finishes waiting, the numbers are on their way to people who can read them, and
+        ${third} is gone, properly this time.
+    together:
+      label: "Nod to ${ally}, and read the letter out loud."
+      text: >-
+        You read. When your voice catches, ${ally} takes the page and reads the rest. ${Rival}
+        starts to interrupt and finds that nobody is looking at ${rival_obj} any more.
+
+        A door opens at the back. ${Third} had stayed to hear how it would be told. It is told
+        the way it happened.
+    alone:
+      label: "Accuse ${rival}, with only the letter to back you."
+      text: >-
+        You say it plainly, and you say it alone. ${Rival} does not shout. ${Rival_sub} asks how
+        long you have known ${third}, and lets the silence do the work.
+
+        Some of them believe you. An inquiry is promised. ${Third} reads about it far away, and
+        wishes you had not said where the letter was found.
+    bargain:
+      label: "Slide a page of ${rival}’s accounts across the table."
+      text: >-
+        You have bent enough rules tonight to recognise the look on ${rival}’s face. The deal
+        takes four minutes. ${Third} is left in peace. The money stops. Nobody ever says why.
+
+        You sign the statement. It is the neatest lie you have ever put your name to.
+    wrong:
+      label: "Say it was foul play, and point at ${ally}."
+      text: >-
+        ${Ally} goes white. It fits so well: the last to see ${third}, the one with the keys.
+        ${Rival} thanks you warmly and offers you a drink.
+
+        It takes eight months for the truth to come out. ${Ally} never works anywhere like this
+        again.
+  - id: kept_safe
+    summary: "${Ally} is hiding ${third}, who witnessed something ${rival} needs forgotten."
+    omen: >-
+      You take a slow turn around the place, watching hands instead of faces. ${Ally} has made
+      two cups of tea. There is nobody else at ${ally_pos} table.
+    who:
+      flag: found_spare_key
+      text: >-
+        It is a key on a loop of green string, and a note: “Second knock is me. Do not open for
+        the first.” You saw that green string an hour ago. It was tied around ${ally}’s wrist.
+    why:
+      flag: found_photograph
+      text: >-
+        It is a photograph taken through a window. ${Rival} is handing over an envelope to a man
+        whose face was in every newspaper last spring. ${Third}’s reflection, holding the
+        camera, is just visible in the glass.
+    how:
+      flag: found_floor_plan
+      text: >-
+        It is an old floor plan of ${setting}. Someone has marked a narrow space between two
+        walls, and written beside it, in fresh ink, “warm enough”.
+      label: "Use the gap between the walls on the old plan."
+      result: >-
+        You go sideways through the dark with plaster dust on your tongue. The gap ends in a
+        panel, and the panel ends in a small lamplit room. ${Third} looks up from a blanket and
+        does not scream. “You’re not the second knock,” ${third_sub} says.
+    finale: >-
+      Everyone has gathered in ${final_place}. ${Rival} wants the police told that ${third} is
+      dangerous. ${Ally} stands very still by the door, holding a tray with one cup too many.
+    quiet:
+      label: "Say nothing about the room. Get ${third} out before dawn."
+      text: >-
+        You tell ${rival} that you need until sunrise to write your notes. Then you go back
+        through the wall and give two knocks.
+
+        Three of you leave by the way the old plan shows. ${Third}’s photograph of ${rival} is
+        on the right desk by breakfast. Nobody ever learns that ${third} had been forty feet
+        away the whole time.
+    together:
+      label: "Tell ${ally} quietly that you know, and that you will help."
+      text: >-
+        The tray rattles once. “I thought you’d hate me for it,” ${ally} says. Then ${ally_sub}
+        puts the tray down, crosses the room, and opens the door for ${third}.
+
+        ${Third} tells it in order, start to finish. It is hard to call a person dangerous when
+        ${third_sub} is holding someone’s hand.
+    alone:
+      label: "Hold up the key with the green string."
+      text: >-
+        Every head turns to ${ally}. You meant to clear things up. Instead you watch ${rival}
+        understand, in one second, exactly where to look.
+
+        ${Third} is found within minutes. You spend the rest of the night standing in front of a
+        door, making sure ${rival} is never on the other side of it alone.
+    bargain:
+      label: "Show ${rival} the corner of a photograph, and name your price."
+      text: >-
+        “There are copies,” you say. There are no copies. ${Rival} studies you, sees somebody
+        who has already broken a few things tonight, and believes it.
+
+        ${Third} walks out by the front door at dawn. ${Rival} holds it open. You keep the
+        photograph, and you sleep with the light on for a year.
+    wrong:
+      label: "Agree with ${rival} that ${third} is the one to worry about."
+      text: >-
+        It is the tidy answer, and you are tired. The search is called off and a different kind
+        of search begins, with dogs.
+
+        ${Ally} will not look at you. Two days later, neither of them is anywhere to be found,
+        and ${rival} sends you a bottle of something expensive.
+  - id: old_case
+    summary: "${Third} was close to proving that ${rival} covered up a death years ago, and ${rival} locked ${third_obj} away."
+    omen: >-
+      You take a slow turn around the place. On one wall hangs a row of framed group
+      photographs, a year to each. There is a clean rectangle where one of them used to be.
+    who:
+      flag: found_cufflink
+      text: >-
+        It is a silver cufflink with a scrap of ${third}’s sleeve still caught in the hinge. The
+        initials on it are ${rival}’s. ${Rival_sub} has had ${rival_pos} cuffs rolled up all
+        evening.
+    why:
+      flag: found_clipping
+      text: >-
+        It is a newspaper clipping, twenty years old. A young worker fell to his death
+        ${at_setting}. The witness who called it an accident was ${rival}. ${Third} has written
+        the dead man’s surname in the margin, and underlined it. It is ${third_pos} surname too.
+    how:
+      flag: found_key_mould
+      text: >-
+        It is a bar of soap with the shape of a key pressed into it, and beside it the key that
+        was made. The tag reads “old store, do not use”.
+      label: "Use the copied key on the old store."
+      result: >-
+        The lock turns as if it has been oiled today. ${Third} is inside, wrists tied, furious
+        and unhurt. You cut the cord. “Not yet,” ${third_sub} says, when you reach for the
+        light. “Let ${rival_obj} say it first. I’ll be listening.”
+    finale: >-
+      ${Rival} stands with ${rival_pos} back to the window in ${final_place}. “I have given my
+      life to this place,” ${rival_sub} says, before anybody has asked ${rival_obj} anything at
+      all.
+    quiet:
+      label: "Step aside, and let ${third} walk in."
+      text: >-
+        You do not need to say a word. ${Third} comes in with red marks on both wrists and puts
+        an old photograph on the table, the one that used to hang on the wall here.
+
+        ${Rival} sits down slowly. “I have been waiting for somebody to ask,” ${rival_sub} says.
+        It takes until morning to write it all down.
+    together:
+      label: "Stand with ${ally}, and put the cufflink on the table."
+      text: >-
+        ${Ally} says what you cannot: that people here have always half known. One after
+        another, the others start to remember things out loud.
+
+        ${Rival} gives up the key without being asked twice. ${Third} is brought up into the
+        light, and the first person ${third_sub} thanks is ${ally}.
+    alone:
+      label: "Name ${rival}, and dare ${rival_obj} to roll down ${rival_pos} sleeves."
+      text: >-
+        ${Rival} looks at ${rival_pos} bare wrist, then at the door, then at you. ${Rival_sub}
+        is faster than you expected.
+
+        By morning ${third} is safe, with somebody’s coat around ${third_pos} shoulders.
+        ${Rival} is never found. There are sightings, for years, and every one of them reaches
+        you by post.
+    bargain:
+      label: "Offer ${rival} a head start in return for a confession."
+      text: >-
+        You put the clipping down between you. “Write it down, and you can have an hour,” you
+        say. ${Rival} writes. Then ${rival_sub} takes the hour.
+
+        ${Third} reads the confession twice, and asks how you got it. “You let ${rival_obj} go,”
+        ${third_sub} says at last. You did. You would do it again. You are not sure that helps.
+    wrong:
+      label: "Announce that it was an accident."
+      text: >-
+        “A fall,” you say, because falls happen. ${Rival} closes ${rival_pos} eyes for a moment,
+        like somebody hearing an old song.
+
+        They hang a new photograph in the empty space before the week is out. You are in it.
+        ${Third} is found in the spring.
+
+complications:
+  - id: lights_out
+    text: >-
+      The lights go out all at once. In the dark somebody walks past you, close enough to touch,
+      and then a bolt slides home. When the emergency lamps flicker on, the way to
+      ${final_place} is locked, and there is a smear of oil on the handle.
+    foresee_label: "You noticed the fuse box earlier. Go to it."
+    foresee_text: >-
+      It was the first thing you saw tonight: a fuse box with fresh scratches around the lock.
+      You put the lights back on before anybody has finished being frightened. The bolt, it
+      turns out, works from this side too.
+    ally_label: "Ask ${ally} to go around and open it."
+    ally_text: >-
+      ${Ally} looks at the dark corridor, then at you. “If I’m caught in there, I’m finished
+      here,” ${ally_sub} says, and goes anyway. You count to ninety. The bolt slides back.
+    push_label: "Break the door, and let somebody else take the blame."
+    push_text: >-
+      It takes three kicks. By the time people come running you are looking puzzled along with
+      everyone else. A cleaner with a bad record is already being asked where he was. You do not
+      correct them.
+  - id: case_closed
+    text: >-
+      ${Rival} claps ${rival_pos} hands for attention. The matter is closed, ${rival_sub} says.
+      ${Final_place} is off limits, and anybody still asking questions will be asked to explain
+      themselves instead. Two large men have appeared by the door.
+    foresee_label: "You saw where the large men left their coats. Use that."
+    foresee_text: >-
+      You had wondered, early on, why two coats were hanging where nobody works. There was a
+      name in each collar. You use both names now, pleasantly, and mention who you will be
+      telephoning. The men find that they would rather wait outside.
+    ally_label: "Let ${ally} cause a distraction."
+    ally_text: >-
+      ${Ally} drops an entire tray of glasses. It is a magnificent noise. While everybody turns,
+      ${ally_sub} meets your eye and tilts ${ally_pos} head at the door. ${Ally_sub} will have
+      to pay for every one of those glasses, and probably for more than that.
+    push_label: "Lie. Say ${third} has been found and is asking for a doctor."
+    push_text: >-
+      The room empties in seconds. You hear someone sob with relief on the stairs. You will have
+      to walk back past that person later, and you try not to think about it.
+  - id: warning_note
+    text: >-
+      There is a note in your pocket that was not there ten minutes ago. “STOP. Next time it
+      will not be a note.” The door to ${final_place} has been wedged shut from the inside, and
+      your bag has been searched.
+    foresee_label: "Match the handwriting with the guest book you read earlier."
+    foresee_text: >-
+      You read the guest book when you arrived, out of habit. The same tall T is on page nine.
+      You find its owner, a nervous young man who was paid to deliver it, and who is very happy
+      to take the wedge out if you will stop looking at him.
+    ally_label: "Show ${ally} the note and ask for help."
+    ally_text: >-
+      ${Ally} reads it twice. “They’ll know it was me who let you in,” ${ally_sub} says. Then
+      ${ally_sub} takes a master key off its nail and goes first, so that if somebody is
+      waiting, they will be waiting for ${ally_obj}.
+    push_label: "Search everyone’s bags until somebody confesses."
+    push_text: >-
+      You go through their belongings on the floor in front of them: letters, medicines, a
+      child’s drawing. It is the wrong person’s bag that gives you the crowbar, and he cries
+      when you take it. The wedge splits on the second try.
+
+detours:
+  - id: quiet_corner
+    go: "Find a quiet corner for a minute."
+    text: >-
+      There is a chair that nobody is using, and a window with nothing in it but dark. Your
+      hands are not quite steady. You could sit. Nobody would know.
+    take: "Sit down. Eat something. Breathe."
+    skip: "Not yet."
+    effect: rest
+  - id: worried_stranger
+    go: "Speak to the woman crying by the door."
+    text: >-
+      She does not know ${third}. She is crying because everybody has stepped around her all
+      night, and so have you. She has been waiting to tell somebody that she is sorry for the
+      trouble.
+    take: "Put things right with her before you go on."
+    skip: "Promise to come back."
+    effect: amends
+
+remix:
+  - "Give ${third} one scene of ${third_pos} own, before the disappearance."
+  - "Decide what ${rival} is afraid of, and let the player see it early."
+  - "Add a clue that is true but misleading, and an ending for the player who trusts it."

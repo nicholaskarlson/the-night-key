@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from typing import Literal
 
-from .engine import Choice, Story
+from .engine import TEMPLATE_KEYS, TEMPLATE_TOKEN, Story, available_choices
 from .state import GameState
 
 Severity = Literal["error", "warning"]
@@ -15,18 +14,6 @@ class Issue:
     severity: Severity
     code: str
     message: str
-
-
-_TEMPLATE_ALLOWED: set[str] = {"day", "energy", "support", "guilt", "warmth", "flags"}
-_TEMPLATE_TOKEN = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
-
-
-def _choice_visible(choice: Choice, state: GameState) -> bool:
-    if not state.has_flags(choice.requires_flags):
-        return False
-    if state.any_flags(choice.forbids_flags):
-        return False
-    return True
 
 
 def lint_story(story: Story) -> list[Issue]:
@@ -93,18 +80,17 @@ def lint_story(story: Story) -> list[Issue]:
                 )
             )
 
-    # Start scene must be playable with empty flags
-    empty = GameState()
+    # Start scene must be playable with empty flags and starting stats
     start_scene = story.scenes[story.start]
     if not start_scene.terminal:
-        visible = [ch for ch in start_scene.choices if _choice_visible(ch, empty)]
-        if len(visible) == 0:
+        if not available_choices(start_scene, GameState()):
             issues.append(
                 Issue(
                     severity="error",
                     code="START_STUCK",
                     message=(
-                        f"Start scene '{story.start}' has no available choices with empty flags."
+                        f"Start scene '{story.start}' has no available choices "
+                        "with empty flags and starting stats."
                     ),
                 )
             )
@@ -151,8 +137,8 @@ def lint_story(story: Story) -> list[Issue]:
         # Ignore escaped braces.
         s = raw.replace("{{", "").replace("}}", "")
 
-        names = _TEMPLATE_TOKEN.findall(s)
-        unknown = sorted({n for n in names if n not in _TEMPLATE_ALLOWED})
+        names = TEMPLATE_TOKEN.findall(s)
+        unknown = sorted({n for n in names if n not in TEMPLATE_KEYS})
         for n in unknown:
             issues.append(
                 Issue(
@@ -167,7 +153,7 @@ def lint_story(story: Story) -> list[Issue]:
             )
 
         # Remove all valid-looking placeholders; if braces remain, it's malformed.
-        s2 = _TEMPLATE_TOKEN.sub("", s)
+        s2 = TEMPLATE_TOKEN.sub("", s)
         if "{" in s2 or "}" in s2:
             issues.append(
                 Issue(

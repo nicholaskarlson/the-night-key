@@ -1,0 +1,503 @@
+# Story kit for `btg generate --genre ghost`.
+# How kits work, and how to add your own: docs/generator.md
+about: "A haunted place, a living person with something to hide, and a ghost who wants something."
+
+cast: # ally, rival and third are drawn from this list, never the same name twice
+  - { name: Agnes, sub: she, obj: her, pos: her }
+  - { name: Silas, sub: he, obj: him, pos: his }
+  - { name: Imogen, sub: she, obj: her, pos: her }
+  - { name: Jory, sub: he, obj: him, pos: his }
+  - { name: Tamsin, sub: she, obj: her, pos: her }
+  - { name: Edmund, sub: he, obj: him, pos: his }
+  - { name: Beatrix, sub: she, obj: her, pos: her }
+  - { name: Lowell, sub: he, obj: him, pos: his }
+
+look_label: "Stand still for a while, and listen."
+meet_label: "Knock for ${ally}, ${ally_role}."
+meet_text: >-
+  ${Ally} is ${ally_role}. ${Ally_sub} has left a lamp on in every window. “It’s only ${third},”
+  ${ally_sub} says, when something heavy moves overhead. “You get used to it. I tell people you
+  get used to it.”
+
+  ${Ally_pos} hands are wrapped very tightly around ${ally_pos} cup.
+confide_label: "Tell ${ally} what you saw on the way in, even though it sounds mad."
+distance_label: "Say it must be the pipes, and get some rest first."
+finish_label: "Go up to ${final_place}."
+refuse_text: >-
+  ${Ally} shakes ${ally_pos} head. “You broke things tonight that somebody had loved, and you
+  never once said sorry to the air,” ${ally_sub} says. “${Third} noticed. So did I.” ${Ally_sub}
+  blows out ${ally_pos} lamp and leaves you with yours.
+walk_label: "Leave now, before it asks you for anything."
+walk_text: >-
+  You do not stop until there are streetlights. You tell yourself what you saw was tiredness,
+  and weather, and an old building settling.
+
+  At home you hang up your coat. Upstairs, in a house where nobody but you has ever lived,
+  something heavy moves across the floor.
+
+settings:
+  - id: hotel
+    name: "the Marrow Hotel"
+    at: "at the Marrow Hotel"
+    titles: ["Room for One More", "The Marrow Hotel", "Out of Season"]
+    ally_role: "the last porter"
+    rival_role: "the owner"
+    final_place: "the locked room on the fourth floor"
+    back_label: "Go back to the lobby."
+    opening: >-
+      The Marrow Hotel closes for good on Monday. You have come to list the furniture. There are
+      sixty rooms and one guest, which is you, and somebody has already turned down your bed.
+
+      On the pillow, where another hotel would leave a chocolate, there is a brass room key. It
+      is wet. The tag says ${third}.
+    hub: >-
+      In the lobby the clock has stopped at ten past four, and you are fairly sure that it was
+      going when you came in. ${Rival}, ${rival_role}, is behind the desk with a stack of papers
+      and does not look up when the lift arrives with nobody in it.
+    places:
+      - id: boiler_room
+        go: "Go down to the boiler room."
+        text: >-
+          The boiler has been cold for a year. It is knocking anyway: three, then two, then
+          three. When you knock back, it stops, as if it were surprised.
+        careful: "Knock again, and follow the answer along the pipes."
+        corner: "Take a hammer to the panel it is coming from."
+        found: "Behind the panel, wrapped in oilcloth, there is something that has been kept warm."
+      - id: ballroom
+        go: "Look into the ballroom."
+        text: >-
+          Dust sheets over a hundred chairs. There is one clean track across the floor, going
+          round and round, about as wide as the hem of a dress.
+        careful: "Walk the track yourself, all the way, at the speed of a waltz."
+        corner: "Drag off the sheets and throw open the shutters."
+        found: "Where the track stops, a floorboard lifts. Somebody left this for a dancing partner."
+      - id: linen_room
+        go: "Try the linen room."
+        text: >-
+          The sheets have been folded by somebody who loved the work. As you watch, the top one
+          unfolds itself, very slowly, and hangs in the air at about the height of a person.
+        careful: "Take the other two corners and help to fold it."
+        corner: "Pull it down and search the shelves."
+        found: "On the shelf where the sheet had been, something has been left out for you."
+      - id: guest_lift
+        go: "Take the guest lift."
+        text: >-
+          There are buttons for five floors. The building has four. The fifth button is worn
+          smooth, and it is the only one that is warm.
+        careful: "Press it, and stand quietly until the doors decide to open."
+        corner: "Force the hatch in the roof and climb out."
+        found: "Between floors, on a ledge that nobody could reach without help, something is waiting."
+  - id: lighthouse
+    name: "Saint Brannoc’s Light"
+    at: "at Saint Brannoc’s Light"
+    titles: ["Saint Brannoc’s Light", "The Keeper’s Hour", "What the Lamp Was For"]
+    ally_role: "the relief keeper"
+    rival_role: "the harbour commissioner"
+    final_place: "the lamp room"
+    back_label: "Go back to the keeper’s kitchen."
+    opening: >-
+      Saint Brannoc’s Light was switched off eleven years ago. Last week, three ships reported
+      seeing it. You have been sent with a toolbox and a form to fill in.
+
+      The boat that brought you will not wait. As it turns for home the lamp comes on above you,
+      bright and silent and unplugged, and swings round until it is looking at you.
+    hub: >-
+      In the keeper’s kitchen the table is set for three. ${Rival}, ${rival_role}, came out on
+      the same boat, and has been telling you about the price of the land ever since.
+      ${Rival_sub} is not looking at the third plate. Nor is anybody else.
+    places:
+      - id: store_cellar
+        go: "Go down to the store cellar."
+        text: >-
+          Rope, tar, tins with no labels. There are wet footprints on the steps, bare ones,
+          coming up. You came down to meet them, and passed nobody.
+        careful: "Follow the prints back to where they start."
+        corner: "Kick over the barrels until something turns up."
+        found: "The first footprint is in front of a blank wall. One of the stones is loose."
+      - id: boat_shed
+        go: "Cross to the boat shed."
+        text: >-
+          The lifeboat hangs in its straps, ready to go. The oars are wet. The name on the bow
+          has been painted out, and has come back through the paint, twice.
+        careful: "Clean the bow with your sleeve until you can read all of it."
+        corner: "Cut the straps and look at what is under the hull."
+        found: "Under the stern seat, tied down with a knot that you have to think about, there is something dry."
+      - id: signal_room
+        go: "Check the signal room."
+        text: >-
+          The telegraph has no wire. It is tapping. It stops when you come in, waits politely,
+          and begins the same short message again from the beginning.
+        careful: "Write it down, letter by letter, until it makes sense."
+        corner: "Rip the machine off the desk to see what is driving it."
+        found: "Nothing is driving it. But it had been standing on something."
+      - id: rocks
+        go: "Climb down to the rocks."
+        text: >-
+          The tide is wrong. It ought to be going out. Someone in a long coat is standing at the
+          far edge with a lantern, and when the spray clears there is only the lantern.
+        careful: "Wait for the wave to pass, and walk out to the lantern."
+        corner: "Haul it in with a boat hook, and never mind what breaks."
+        found: "The lantern has no candle in it. It has something else."
+  - id: house
+    name: "Wexcombe House"
+    at: "at Wexcombe House"
+    titles: ["Wexcombe House", "Lot Thirteen", "The Family at Wexcombe"]
+    ally_role: "the housekeeper"
+    rival_role: "the heir"
+    final_place: "the nursery"
+    back_label: "Go back to the long hall."
+    opening: >-
+      Everything at Wexcombe House will be sold tomorrow, and you are here to put a number on
+      each lot. You are up to twelve when you find that somebody has been ahead of you with the
+      labels.
+
+      Lot thirteen is tied to an empty chair by the fire. In small, tidy handwriting it says:
+      ${third}. Not for sale.
+    hub: >-
+      The long hall is all portraits. ${Rival}, ${rival_role}, walks up and down beneath them,
+      talking to a buyer on the telephone. The painted faces look straight ahead, except for
+      one, which was looking straight ahead a moment ago.
+    places:
+      - id: music_room
+        go: "Open the music room."
+        text: >-
+          The piano is locked and the key is lost. Someone is playing it, softly, with one
+          finger, and going back to the start each time they make a mistake.
+        careful: "Hum the next note for them."
+        corner: "Lever the lid open with a poker."
+        found: "The music stops. In the piano stool, under the sheet music, there is something that is not music."
+      - id: ice_house
+        go: "Walk out to the ice house."
+        text: >-
+          A brick dome, half buried. Your breath smokes. It is July. On the inside of the door
+          somebody has kept a count in chalk, in bundles of five, and it goes up higher than you
+          can reach.
+        careful: "Read the marks in order, by the light of a match."
+        corner: "Break up the floor with a spade."
+        found: "Under the straw, in the one place that never freezes, something has been put away safely."
+      - id: library
+        go: "Search the library."
+        text: >-
+          A book falls. Then another one from a different shelf. Then, after what feels like a
+          sigh, a third. All three have fallen open at the same page number.
+        careful: "Read all three pages, in the order that they fell."
+        corner: "Sweep the shelves on to the floor and see what drops out."
+        found: "The third book is not a book. It is a box, cut to look like one."
+      - id: walled_garden
+        go: "Go out to the walled garden."
+        text: >-
+          Nobody has gardened here for thirty years, and the roses are perfect. There is a gap
+          in the bed, the length of a person, where nothing grows at all.
+        careful: "Kneel down and clear the soil with your hands."
+        corner: "Drive a spade straight into the middle of it."
+        found: "It is not a grave. It is a hiding place, and a shallow one, dug by somebody small."
+
+twists:
+  - id: erased
+    summary: "${Third} was written out of the records by ${rival}’s family, and only wants to be named."
+    omen: >-
+      You stand still, and the place gets used to you. After a while you hear it: a voice, quite
+      close, saying one word over and over. It is not a threat. It sounds like somebody
+      practising how to introduce themselves.
+    who:
+      flag: found_torn_page
+      text: >-
+        It is a page torn out of a register. “${Third}, aged nineteen. Drowned saving the two
+        children of the family.” Somebody in ${rival}’s family has crossed it out, and written
+        above it: “Nobody of that name.”
+    why:
+      flag: found_medal_letter
+      text: >-
+        It is a letter offering a medal for courage. It was answered, and the answer was kept:
+        “The credit belongs to my son.” The son grew rich on that story. ${Rival} is his
+        grandchild.
+    how:
+      flag: found_name_song
+      text: >-
+        It is a skipping rhyme, copied out by a child. The last line has a gap where a name
+        ought to be, and a note: “If you sing it with the name in, the doors open.”
+      label: "Sing the skipping rhyme, and put ${third}’s name in the gap."
+      result: >-
+        Your voice cracks on the high note. You sing the name. All the way up, one after
+        another, you hear the doors unlock, and something runs ahead of you, light-footed, the
+        way a person runs when they have been called in from outside.
+    finale: >-
+      It is very cold in ${final_place}. ${Rival} is there before you, holding a bundle of old
+      papers and a box of matches. The air behind ${rival_obj} has a shape. It is waiting to see
+      what you will do.
+    quiet:
+      label: "Speak to ${third}, not to ${rival}. Use the whole name."
+      text: >-
+        You say it the way you would say it to somebody on the doorstep: “${Third}. Come in.
+        We’ve been expecting you.” The shape in the air gets clearer until, for one second,
+        there is somebody very young there, looking terribly pleased.
+
+        Then the room is only a room. ${Rival} has let the match burn down to ${rival_pos}
+        fingers. “I thought it wanted to hurt us,” ${rival_sub} says.
+    together:
+      label: "Hold ${ally}’s hand, and read the torn page aloud."
+      text: >-
+        ${Ally} knows the second half by heart. ${Ally_pos} grandmother was one of the two
+        children. You read it together, and at the end ${ally} says thank you, on behalf of
+        everybody who was born because of it.
+
+        They put up a stone in the spring. ${Ally} polishes it on Sundays. The lamps in the
+        windows are not needed any more, but ${ally_sub} lights one.
+    alone:
+      label: "Tell ${rival} what ${rival_pos} family did."
+      text: >-
+        ${Rival} listens to all of it. Then ${rival_sub} drops the match. You save the torn page
+        and not much else, and there is a hand on your back, small and very cold, that pushes
+        you clear of the smoke.
+
+        You publish it. People argue about whether it is true. You were pushed, so you do not
+        argue.
+    bargain:
+      label: "Offer to keep the family’s secret, for a price."
+      text: >-
+        ${Rival} is so relieved that ${rival_sub} pays without counting. The papers burn. The
+        shape in the air watches you, not the fire.
+
+        It comes home with you. It is never unkind. It only stands at the end of the bed each
+        night and tells you its name, in case you should want to write it down.
+    wrong:
+      label: "Order the spirit to be gone."
+      text: >-
+        You use a big voice and some words from a film. The shape gets smaller, the way a person
+        does when they have been shouted at for asking a question.
+
+        It never bothers anybody again. ${Rival} sends you a fine reference. In the winter, when
+        the wind drops, you catch yourself listening for one more try at that word.
+  - id: warning
+    summary: "${Third} is not attacking anyone. The haunting is a warning, and ${rival} knows the place is about to fall."
+    omen: >-
+      You stand still, and the place gets used to you. After a while you notice where the noises
+      are. They are never near you. They are always between you and one particular wall.
+    who:
+      flag: found_survey
+      text: >-
+        It is an engineer’s report, three weeks old. “Failure is certain. Nobody should sleep
+        here.” It has been signed for by ${rival}, and then hidden.
+    why:
+      flag: found_old_headline
+      text: >-
+        It is the front page of a newspaper, brown with age. ${Third} died the last time the
+        place gave way, going back in to wake the others. In the photograph, the crack in the
+        wall is the same shape as the one you walked past tonight.
+    how:
+      flag: found_chalk_marks
+      text: >-
+        It is a stub of chalk, ice cold, and as you hold it your hand begins to move. It draws
+        an arrow. When you look up there are more of them, all along the wall, going round the
+        bad places and up.
+      label: "Follow the chalk arrows, and step only where they tell you."
+      result: >-
+        Left foot here. Not there. Wait. Now. You climb like somebody learning to dance. Behind
+        you a stair that you did not step on falls away without a sound, and a cold hand catches
+        your elbow until you have your balance.
+    finale: >-
+      Plaster dust is falling in ${final_place} like very slow snow. ${Rival} has the sale
+      papers spread out on the floor. “It has stood for a hundred years,” ${rival_sub} says. The
+      whole room is shaking, and only one of you is pretending not to notice.
+    quiet:
+      label: "Trust ${third}. Get everyone out by the arrows, now."
+      text: >-
+        You do not explain. You take ${rival} by the sleeve and you walk, left foot, right foot,
+        wait. ${Ally} is already outside, counting heads. You are on the grass when the roof
+        comes down.
+
+        In the dust there is, for a moment, a figure with its arms full of nothing, looking back
+        to make sure that the rooms are empty. This time, they are.
+    together:
+      label: "Send ${ally} to ring the bell, and pick up the report."
+      text: >-
+        ${Ally} rings it as though the sea were coming in. ${Rival} looks at the report in your
+        hand, and at the ceiling, and all at once ${rival_sub} looks like someone who has not
+        slept for three weeks.
+
+        Everybody gets out. ${Ally} goes back to the edge of the rubble and says, to nobody,
+        “You can stop now. We’ve got them.” The bell rings once more, with nobody near it.
+    alone:
+      label: "Read the report out loud, and refuse to leave without ${rival}."
+      text: >-
+        “You signed for this,” you say. ${Rival} begins to answer, and the floor answers first.
+        You get ${rival_obj} to the door. Something cold gets you both through it.
+
+        There is an inquiry, and you are the only witness who mentions the hand. They ask you to
+        leave that part out.
+    bargain:
+      label: "Agree to be out of the way when it falls, for a share."
+      text: >-
+        “Nobody was going to be hurt,” says ${rival}. The insurance is generous. It comes down
+        on a Tuesday, with nobody inside, exactly as planned.
+
+        In your new house there is a crack over the bed. You have had it filled six times. Every
+        night something taps next to it, patient and worried: three, then two, then three.
+    wrong:
+      label: "Light a candle and tell the ghost to rest."
+      text: >-
+        The tapping gets louder. It gets frantic. You say the kind words that you prepared and
+        you do not move from the spot, and something tries with all its strength to push you
+        towards the door.
+
+        They dig you out at noon. You are the only one it managed to push far enough. You will
+        hear it for the rest of your life, trying to tell you.
+  - id: kept
+    summary: "${Third} is ${ally}’s own family, and ${ally} is the one who will not let ${third_obj} go."
+    omen: >-
+      You stand still, and the place gets used to you. After a while you hear ${ally} in the
+      next room, talking quietly, leaving gaps for the answers. You count the cups on the shelf.
+      There is one more than there are people.
+    who:
+      flag: found_family_photo
+      text: >-
+        It is a photograph of two children on a wall, squinting into the sun. On the back:
+        “${Ally} and ${third}, the last summer.” ${Ally} told you that ${ally_sub} had never met
+        ${third_obj}.
+    why:
+      flag: found_unsent_letters
+      text: >-
+        It is a bundle of letters, one for every year, all to ${third}, none of them posted.
+        They all begin in the same way: “I should have gone back for you.” The latest is dated
+        today.
+    how:
+      flag: found_thread
+      text: >-
+        It is the end of a length of red thread, knotted around a nail. It has been tied to
+        every door in the place, by somebody who did not want anything to be able to leave. It
+        pulls gently, like a line with a fish on it.
+      label: "Untie the red thread as you go."
+      result: >-
+        Every knot is a year. They are small, tight, careful knots, and you undo them one after
+        another all the way up. Behind you the place starts to creak and stretch, like a sleeper
+        about to wake.
+    finale: >-
+      In ${final_place} the third chair is pulled out from the table. ${Rival} wants the whole
+      place cleared by morning. ${Ally} is standing in front of the chair with ${ally_pos} arms
+      spread out, and behind ${ally_obj} the air is shaking with cold.
+    quiet:
+      label: "Open the window, and put the end of the thread in ${ally}’s hand."
+      text: >-
+        ${Ally} looks at it for a long time. “If I let go, there’s nobody left who remembers
+        ${third_obj},” ${ally_sub} says. “Tell me, then,” you say. “Then there are two of us.”
+
+        ${Ally_sub} talks until it gets light. At some point the thread is lying on the floor,
+        and the third chair is just a chair, and it is morning, and warm.
+    together:
+      label: "Say to ${ally}: “Let’s ask ${third_obj} what ${third_sub} wants.”"
+      text: >-
+        ${Ally} has talked to ${third} for years, and has never once asked that. The answer is
+        written in the frost on the window, backwards, in a child’s capitals: GO OUTSIDE.
+
+        The two of you walk down to the gate. It is further than ${ally} has been in years. When
+        you look back, somebody is waving from the highest window, and then nobody is.
+    alone:
+      label: "Tell ${ally} that this is cruel, and it has to stop."
+      text: >-
+        It is true, and you say it too hard. ${Ally} turns round to the empty chair. “Off you
+        go, then,” ${ally_sub} says. The cold goes out of the room all at once, like a breath,
+        with no time for goodbye.
+
+        “Well,” says ${ally}. “You’re very clever.” ${Ally_sub} puts away the third cup. You
+        hear it being washed, and dried, and washed again.
+    bargain:
+      label: "Tell ${rival} the ghost is worth more than the building."
+      text: >-
+        You explain about the letters. You explain what people would pay. ${Rival} puts the
+        papers away. By summer there are tours, four a day, and ${ally} is given a uniform.
+
+        ${Third} never misses a show. You try not to look at the window on your way to the bank,
+        and at the small capitals in the frost, which are always the same two words.
+    wrong:
+      label: "Tell ${ally} that you will drive the spirit out for ${ally_obj}."
+      text: >-
+        You light things, and you ring things. ${Ally} begs you to stop, and you think that it
+        is the fear talking.
+
+        When it is over the place is empty in a way that it had not been before. ${Ally} is
+        sitting in the third chair. ${Ally_sub} is still there, they say, and still sets the
+        table for three.
+
+complications:
+  - id: door_sealed
+    text: >-
+      Every door closes at once. It is not a slam. It is softer and worse than that, like a hand
+      closing. The stairs to ${final_place} now lead down, however you climb them, and the lamps
+      begin to go out from the far end.
+    foresee_label: "You heard the pattern in the quiet. Walk with it."
+    foresee_text: >-
+      You listened for long enough, at the beginning, to know that this place breathes. In, and
+      the stairs run down. Out, and they run up. You wait for it to breathe out.
+    ally_label: "Ask ${ally} to stay behind and hold the last lamp."
+    ally_text: >-
+      “Somebody has to stay in the dark for the other one to have a light,” says ${ally}. It is
+      clear that ${ally_sub} has done this before. You climb. When you look back ${ally_sub} is
+      very small, and holding the lamp up very high.
+    push_label: "Smash the lamps, the mirrors, whatever it is using."
+    push_text: >-
+      Glass goes everywhere. The stairs flinch, and go straight. From all around you comes a
+      thin sound which you decide is the wind, because it is a great deal like somebody trying
+      not to cry.
+  - id: owner_burns
+    text: >-
+      You smell smoke. ${Rival} has started a fire in the yard and is feeding it armfuls of
+      papers, photographs, a small pair of shoes. “It’s only rubbish,” ${rival_sub} calls. The
+      way to ${final_place} has been chained shut behind ${rival_obj}.
+    foresee_label: "You heard where the chain is weak. Go there."
+    foresee_text: >-
+      When you stood listening, something had kept rattling the same link. You had taken it for
+      the wind. You put your thumb on the link now, and it opens like a clasp, as if it had been
+      worked loose for you over years.
+    ally_label: "Ask ${ally} to stop the fire, whatever it costs ${ally_obj}."
+    ally_text: >-
+      ${Ally} walks up to the fire and puts ${ally_pos} arms into it to the elbow. ${Ally_sub}
+      comes out with the shoes. ${Rival} is shouting that ${ally_sub} is dismissed. Nobody is
+      watching the chain.
+    push_label: "Throw something of ${third}’s on the fire to draw the ghost away."
+    push_text: >-
+      You choose a letter, and do not read it. The cold rushes past you towards the flames with
+      a sound like a gasp. The chain falls off. You go up quickly, so as not to see it trying to
+      pick the pieces out.
+  - id: wrong_guest
+    text: >-
+      There is somebody on the stairs. They have your coat, and your way of standing. “I’ll go
+      up from here,” they say, in your voice. “You can stop now. You’re so tired.” The way to
+      ${final_place} is behind them.
+    foresee_label: "Stand still and listen. You know what is missing."
+    foresee_text: >-
+      You learned the sounds of this place one at a time. Everything here breathes, even the
+      walls. This does not. “You’re not ${third},” you say, “and you’re not me.” It looks
+      embarrassed, and folds up, and is a coat on a hook.
+    ally_label: "Call ${ally}, and let ${ally_obj} choose the real one."
+    ally_text: >-
+      ${Ally} looks from one to the other of you. If ${ally_sub} is wrong, ${ally_sub} will be
+      alone with it. ${Ally_sub} takes your hand. “This one’s warm,” ${ally_sub} says, and does
+      not let go until the other one has finished screaming.
+    push_label: "Agree with it. Let it have the coat, and your name."
+    push_text: >-
+      It thanks you so gratefully. It goes down the stairs and out into the world with your name
+      on, whistling. You try to remember what your mother used to call you, and cannot, quite.
+      You go on up.
+
+detours:
+  - id: warm_kitchen
+    go: "Sit in the kitchen, where it is warm."
+    text: >-
+      Someone has put a plate out. Bread, cheese, an apple cut in the way that you liked when
+      you were small. The chair has been pulled out for you. It is, you think, meant kindly.
+    take: "Eat, and say thank you to the empty room."
+    skip: "Don’t touch it."
+    effect: rest
+  - id: broken_toy
+    go: "Go back for the broken toy on the landing."
+    text: >-
+      It is a tin horse. You stepped on it in the dark on your way in, and kept walking. One of
+      the legs has come off. When you pick it up, the whole landing goes quiet, and waits.
+    take: "Mend it with the wire from your pocket, and put it back."
+    skip: "It’s only a toy."
+    effect: amends
+
+remix:
+  - "Write one scene from ${third}’s side, the night that it happened."
+  - "Pick the scene that frightens you most, and cut its last sentence."
+  - "Add a rule that the ghost has to obey, and let the player learn it the hard way."

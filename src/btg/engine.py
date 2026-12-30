@@ -4,7 +4,7 @@ import hashlib
 import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 import yaml
@@ -44,8 +44,8 @@ def _format_yaml_error(err: Exception, text: str, source: str | None) -> str:
 
 _STATE_FIELDS: set[str] = {"day", "energy", "support", "guilt", "warmth"}
 
-_TEMPLATE_KEYS: set[str] = {"day", "energy", "support", "guilt", "warmth", "flags"}
-_TEMPLATE_TOKEN = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
+TEMPLATE_KEYS: set[str] = _STATE_FIELDS | {"flags"}
+TEMPLATE_TOKEN = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 
 def render_text(text: str, state: GameState) -> str:
@@ -64,7 +64,7 @@ def render_text(text: str, state: GameState) -> str:
 
     def _repl(m: re.Match[str]) -> str:
         key = m.group(1)
-        if key not in _TEMPLATE_KEYS:
+        if key not in TEMPLATE_KEYS:
             return m.group(0)  # leave unknown placeholders unchanged
         if key == "flags":
             on = sorted(k for k, v in state.flags.items() if v)
@@ -72,7 +72,7 @@ def render_text(text: str, state: GameState) -> str:
         val = getattr(state, key, None)
         return str(val) if val is not None else m.group(0)
 
-    s = _TEMPLATE_TOKEN.sub(_repl, s)
+    s = TEMPLATE_TOKEN.sub(_repl, s)
     return s.replace("\x00", "{").replace("\x01", "}")
 
 
@@ -334,100 +334,108 @@ def load_story_text(text: str, source: str | None = None) -> Story:
     )
 
 
-def load_story(path: Path) -> Story:
-    """Load a story from a filesystem path.
+def merge_includes(
+    text: str,
+    *,
+    source: str,
+    expand: Callable[[str], list[str]],
+    read: Callable[[str], str],
+) -> str:
+    """Return story YAML with any top-level `includes:` files merged in.
 
-    Supports multi-file stories via a top-level `includes:` list in scenes.yaml.
+    Folders and packs both load through this function, so they always agree.
 
-    - `includes:` entries are relative to the directory containing scenes.yaml.
-    - Glob patterns are allowed and expanded deterministically (sorted by POSIX path).
-    - Duplicate scene IDs across files are a hard error.
+    - `expand(pattern)` returns matching story-relative POSIX paths, sorted.
+    - `read(name)` returns the text of one of those paths.
+
+    A story without `includes:` is returned unchanged, so its hash never moves.
+    """
+    try:
+        raw = yaml.safe_load(text)
+    except yaml.YAMLError as e:
+        raise ValueError(_format_yaml_error(e, text, source)) from e
+
+    if not isinstance(raw, dict) or not raw.get("includes"):
+        return text
+
+    includes = raw["includes"]
+    if not isinstance(includes, list):
+        raise ValueError(f"{source}: root.includes must be a list of strings")
+
+    # Root scenes are optional if includes are present.
+    root_scenes = raw.get("scenes") or []
+    if not isinstance(root_scenes, list):
+        raise ValueError(f"{source}: root.scenes must be a list")
+    merged_scenes: list[object] = list(root_scenes)
+
+    for i, inc in enumerate(includes):
+        if not isinstance(inc, str) or not inc.strip():
+            raise ValueError(f"{source}: includes[{i}] must be a non-empty string")
+        pattern = inc.strip()
+        if pattern.startswith(("/", "\\")) or ".." in PurePosixPath(pattern).parts:
+            raise ValueError(f"{source}: include escapes story directory: {pattern}")
+
+        names = expand(pattern) if has_glob(pattern) else [pattern]
+        if not names:
+            raise ValueError(f"{source}: includes[{i}] matched no files: {pattern}")
+
+        for name in names:
+            inc_text = read(name)
+            try:
+                inc_raw = yaml.safe_load(inc_text)
+            except yaml.YAMLError as e:
+                raise ValueError(_format_yaml_error(e, inc_text, f"{source} -> {name}")) from e
+
+            # Included files are a mapping with `scenes: [...]` or a bare list of scenes.
+            if isinstance(inc_raw, dict) and "scenes" in inc_raw:
+                inc_raw = inc_raw["scenes"]
+            if inc_raw is None:
+                continue
+            if not isinstance(inc_raw, list):
+                raise ValueError(
+                    f"{source}: {name} must be a list of scenes (or mapping with 'scenes')"
+                )
+            merged_scenes.extend(inc_raw)
+
+    merged = {k: v for k, v in raw.items() if k != "includes"}
+    merged["scenes"] = merged_scenes
+    return yaml.safe_dump(merged, sort_keys=False, allow_unicode=True)
+
+
+def has_glob(pattern: str) -> bool:
+    return any(ch in pattern for ch in "*?[")
+
+
+def read_story_text(path: Path) -> str:
+    """Read a story file as YAML text, with any `includes:` already merged.
+
+    Entries are relative to the folder holding `path`, and may not leave it.
     """
     path = path.expanduser().resolve()
     base_dir = path.parent
 
-    text = path.read_text(encoding="utf-8")
-    try:
-        raw = yaml.safe_load(text)
-    except yaml.YAMLError as e:
-        raise ValueError(_format_yaml_error(e, text, str(path))) from e
+    def _expand(pattern: str) -> list[str]:
+        return sorted(p.relative_to(base_dir).as_posix() for p in base_dir.glob(pattern))
 
-    # No includes? Fall back to the normal text parser for consistent behavior.
-    if not isinstance(raw, dict) or "includes" not in raw:
-        return load_story_text(text, source=str(path))
+    def _read(name: str) -> str:
+        p = (base_dir / name).resolve()
+        if not p.is_relative_to(base_dir):
+            raise ValueError(f"{path}: include escapes story directory: {name}")
+        if not p.is_file():
+            raise ValueError(f"{path}: include not found: {name}")
+        return p.read_text(encoding="utf-8")
 
-    includes = raw.get("includes", [])
-    if includes is None:
-        includes = []
-    if not isinstance(includes, list):
-        raise ValueError(f"{path}: root.includes must be a list of strings")
+    return merge_includes(
+        path.read_text(encoding="utf-8"), source=str(path), expand=_expand, read=_read
+    )
 
-    # Root scenes are optional if includes are present.
-    root_scenes = raw.get("scenes", []) or []
-    if not isinstance(root_scenes, list):
-        raise ValueError(f"{path}: root.scenes must be a list")
 
-    merged_scenes: list[object] = list(root_scenes)
+def load_story(path: Path) -> Story:
+    """Load a story from a filesystem path, merging any `includes:` files.
 
-    def _is_within(child: Path, parent: Path) -> bool:
-        try:
-            child.resolve().relative_to(parent.resolve())
-            return True
-        except Exception:
-            return False
-
-    for i, inc in enumerate(includes):
-        if not isinstance(inc, str):
-            raise ValueError(f"{path}: includes[{i}] must be a string")
-        pattern = inc.strip()
-        if not pattern:
-            raise ValueError(f"{path}: includes[{i}] must be a non-empty string")
-
-        # Glob expansion is deterministic.
-        if any(ch in pattern for ch in ["*", "?", "["]):
-            matches = sorted(base_dir.glob(pattern), key=lambda p: p.as_posix())
-        else:
-            matches = [base_dir / pattern]
-
-        if not matches:
-            raise ValueError(f"{path}: includes[{i}] matched no files: {pattern}")
-
-        for p in matches:
-            p = p.expanduser().resolve()
-            if not _is_within(p, base_dir):
-                raise ValueError(f"{path}: include escapes story directory: {inc}")
-            if not p.exists() or not p.is_file():
-                raise ValueError(f"{path}: include not found: {p}")
-
-            inc_text = p.read_text(encoding="utf-8")
-            try:
-                inc_raw = yaml.safe_load(inc_text)
-            except yaml.YAMLError as e:
-                raise ValueError(_format_yaml_error(e, inc_text, str(p))) from e
-
-            # Included file may be:
-            # - a mapping with `scenes: [...]`
-            # - a bare list of scene objects
-            if isinstance(inc_raw, dict) and "scenes" in inc_raw:
-                inc_scenes = inc_raw.get("scenes", [])
-            else:
-                inc_scenes = inc_raw
-
-            if inc_scenes is None:
-                continue
-            if not isinstance(inc_scenes, list):
-                raise ValueError(
-                    f"{p}: included YAML must be a list of scenes (or mapping with 'scenes')"
-                )
-            merged_scenes.extend(inc_scenes)
-
-    raw2 = dict(raw)
-    raw2["scenes"] = merged_scenes
-    raw2.pop("includes", None)
-
-    # Parse via the existing text parser for consistent validation.
-    merged_text = yaml.safe_dump(raw2, sort_keys=False, allow_unicode=True)
-    return load_story_text(merged_text, source=str(path))
+    Duplicate scene IDs across files are a hard error.
+    """
+    return load_story_text(read_story_text(path), source=str(path))
 
 
 def load_scenes_text(text: str) -> dict[str, Scene]:

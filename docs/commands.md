@@ -13,6 +13,11 @@
 
 - `btg list-stories` — list story projects under `stories/`
 
+## Start a story
+
+- `btg init-story DIR --title "My Story"` — a small three-scene template
+- `btg generate --genre GENRE --seed NUMBER` — a complete starter story to change (`mystery`, `heist`, `ghost`, `comedy`). Guide: https://github.com/nicholaskarlson/storygame-engine/blob/main/docs/generator.md
+
 ## Play
 
 > Note: `btg play` prints the current scene text, including terminal scenes.
